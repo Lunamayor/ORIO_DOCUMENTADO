@@ -1,0 +1,126 @@
+/* Reinicio básico de estilos para evitar variaciones entre navegadores */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; /* Fuente general */
+}
+
+/* Quita los puntos a las listas */
+ul{
+    list-style: none;
+}
+
+/* Quita el subrayado de los enlaces */
+a{
+    text-decoration: none;
+}
+
+/* Estilos generales para los inputs */
+input{
+    width: 100%;               /* Ocupa todo el ancho disponible */
+    height: 35px;              /* Altura del campo */
+    border: none;              /* Sin bordes laterales */
+    border-bottom: 1px solid #ccc; /* Línea inferior como estilo */
+    outline: none;             /* Quita borde azul al seleccionar */
+}
+
+/* Color del texto del placeholder */
+input::placeholder{
+    color: #ccc;
+}
+
+/* Color de fondo general de la página */
+body{
+    background-color: #f2f2f2;
+}
+
+/* Contenedor principal del formulario */
+form{
+    background-color: #cae6e9; /* Fondo celeste suave */
+    width: 1500px;             /* Ancho grande */
+    height: 800px;             /* Alto fijo */
+    padding: 20px;             /* Espacio interno */
+    margin: 0 auto;            /* Centrado horizontal */
+}
+
+/* Barra de navegación dentro del formulario */
+nav{
+    display: flex;             
+    justify-content: space-between; /* Elementos separados */
+    border-bottom: 1px solid #ccc;  /* Línea inferior */
+}
+
+/* Lista del menú del formulario */
+.formulario-ul{
+    display: flex;
+    align-items: center;
+    gap: 10px; /* Espacio entre ítems */
+}
+
+/* Estilo general de los enlaces en el menú */
+.li-formulario a{
+    color: #000;
+    font-weight: bold;
+}
+
+/* Cuando un enlace está enfocado (clic), se resalta */
+.li-formulario a:focus{
+    border: 1px solid #ccc;
+    padding: 10px;
+}
+
+/* Contenedor de los inputs internos del formulario */
+.inputs{
+    width: 70%;
+    margin: 0 auto;
+}
+
+/* Título principal del formulario */
+.h2-registro{
+    text-align: center;
+    font-size: 28px;
+    color: #000;
+    margin-top: 20px;
+}
+
+/* Estilos para las etiquetas */
+label{
+    display: block;     /* Se muestran en bloque para quedar encima del input */
+    margin-top: 10px;
+    color: #000;
+}
+
+/* Botón del formulario */
+button{
+    display: block;
+    width: 250px;
+    border: 1px solid #104E8B; /* Bordes azules */
+    background-color: #003ee9a8; /* Azul semitransparente */
+    height: 40px;
+    font-weight: bold;
+    color: #fff; /* Texto blanco */
+    border-radius: 5px; /* Bordes redondeados */
+    margin: 20px auto; /* Centrado */
+}
+
+/* Párrafos */
+p{
+    text-align: center;
+}
+
+/* Enlaces dentro de <p> */
+p a{
+    color: #1E90FF;
+}
+
+/* --- Diseño responsive para móviles --- */
+@media screen and (max-width: 600px){
+    form{
+        width: 100%; /* Ocupa toda la pantalla */
+    }
+    .li-formulario a:focus{
+        border: 1px solid #ccc;
+        padding: 10px;
+    }
+}

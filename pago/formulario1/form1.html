@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulario de Facturación</title>
+    <link rel="stylesheet" href="form1.css">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- SECCIÓN 1 -->
+    <div class="card">
+        <h2>1. Introduce tu información de facturación</h2>
+
+        <p class="empresa">
+            ¿Estás comprando para una empresa? 
+            <a href="#">Haz clic aquí</a>
+        </p>
+
+        <form id="formulario">
+
+            <label>Email*</label>
+            <input type="email" placeholder="">
+
+            <small>Enviaremos las instrucciones y los detalles de la compra a este correo electrónico</small>
+
+            <label>País*</label>
+<select>
+    <option>Colombia</option>
+    <option>México</option>
+    <option>Argentina</option>
+    <option>Chile</option>
+    <option>Perú</option>
+    <option>Ecuador</option>
+    <option>Venezuela</option>
+    <option>España</option>
+    <option>Estados Unidos</option>
+    <option>Canadá</option>
+    <option>Brasil</option>
+    <option>Uruguay</option>
+    <option>Paraguay</option>
+    <option>Bolivia</option>
+    <option>Costa Rica</option>
+</select>
+
+            <div class="row">
+                <div>
+                    <label>Nombre*</label>
+                    <input type="text">
+                </div>
+
+                <div>
+                    <label>Apellidos*</label>
+                    <input type="text">
+                </div>
+            </div>
+
+            <label>Dirección*</label>
+            <input type="text" placeholder="Ejemplo: Balderas 77, departamento 3, Colonia Centro">
+
+            <div class="row">
+                <div>
+                    <label>Código postal*</label>
+                    <input type="text">
+                </div>
+
+                <div>
+                    <label>Ciudad*</label>
+                    <input type="text">
+                </div>
+            </div>
+
+            <div class="checkbox">
+                <input type="checkbox" id="marketing">
+                <label for="marketing">
+                    Autorizo a O.R.I.O. informarme acerca de ofertas especiales personalizadas, análisis, encuestas, recordatorios de realización de pedidos, noticias relevantes y eventos. Entiendo y acepto que mis datos se almacenarán y se transmitirán tal como se describe en la 
+                    <a href="#">Política de privacidad</a>
+                </label>
+            </div>
+
+            <button type="submit">Continuar con el siguiente paso</button>
+
+        </form>
+    </div>
+
+    <!-- SECCIÓN 2 -->
+    <div class="card">
+        <h2>2. Agregar información de pago</h2>
+    </div>
+
+</div>
+
+<script src="form1.js"></script>
+</body>
+</html>

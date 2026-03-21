@@ -1,0 +1,95 @@
+body{
+font-family: Arial;
+background: #f5f0e9;
+color: #ffffff;
+margin:0;
+}
+
+h2{
+    color: #112250;
+}
+
+.container{
+display:flex;
+gap:30px;
+padding:40px;
+}
+
+.products{
+flex:2;
+}
+
+.checkout{
+flex:1;
+background:#112250;
+padding:20px;
+border-radius:12px;
+accent-color:#E0C58F;
+}
+
+.checkout h2{
+color:#f5f0e9;
+padding:10px;
+border-radius:8px;
+}
+
+.product{
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:#112250;
+padding:15px;
+border-radius:10px;
+margin-bottom:15px;
+cursor:pointer;
+transition:0.2s;
+}
+
+.product:hover{
+border:2px solid #E0C58F;
+}
+
+.payments{
+display:flex;
+gap:10px;
+margin-top:15px;
+}
+
+.pay{
+background:#112250;
+border:none;
+padding:12px 18px;
+border-radius:10px;
+color:white;
+cursor:pointer;
+}
+
+.pay:hover{
+background:#E0C58F;
+}
+
+.checkout input{
+width:100%;
+padding:10px;
+margin-top:10px;
+border:none;
+border-radius:8px;
+background:#112250;
+color:white;
+}
+
+.paybtn{
+width:100%;
+margin-top:20px;
+padding:14px;
+border:none;
+border-radius:10px;
+background:#E0C58F;
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+#total{
+color:#E0C58F;
+}

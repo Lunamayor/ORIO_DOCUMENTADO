@@ -1,0 +1,192 @@
+<!DOCTYPE html> 
+<!-- Esto le dice al navegador: “Ey, esta página está hecha con HTML5, lo más moderno, lo más fresco.” -->
+
+<html lang="es"> 
+<!-- Declaramos que la página habla español. -->
+<head>
+    <meta charset="UTF-8"> 
+    <!-- Permite que podamos escribir tildes, ñ, símbolos raros y todo lo bonito del idioma. -->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <!-- Esto es magia pura para que la página se vea bien en celulares, tablets, tostadoras... cualquier cosa. -->
+
+    <title>Motor de Búsqueda</title> 
+    <!-- Nombre que aparece en la pestaña del navegador, así no se pierde uno. -->
+
+    <!-- Cargamos Bootstrap, el superhéroe de los estilos rápidos -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+
+    <style>
+        /* Hacemos que el HTML y el body ocupen toda la pantalla completita */
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
+        body{
+            /* Un degradado espectacular que va de azul a negro */
+            background: linear-gradient(to bottom, #3C507D, #000);
+
+            font-family: 'Bodoni Moda', serif; /* Letra elegante, fina, casi aristocrática */
+            color: #F5F0E9; /* Un tono suave, bonito y combinadito */
+            overflow-x: hidden; /* Evita que aparezca una barra horizontal fea */
+        }
+
+        /* === ENCABEZADO SUPER ELEGANTE === */
+        header {
+            background: #112250;            /* Azul muy serio */
+            padding: 15px 25px;             /* Espaciado rico y cómodo */
+            color: #E0C58F;                 /* Doradito hermoso */
+            font-size: 26px;                /* Tamaño grande porque el título se respeta */
+            font-weight: bold;              /* Bien marcado */
+            border-bottom: 4px solid #E0C58F; /* Una línea dorada poderosa */
+
+            display: flex;                  
+            justify-content: space-between; /* Logo a la izquierda, título a la derecha */
+            align-items: center;            /* Alineado como un campeón */
+        }
+
+        /* Logo del proyecto */
+        .logo {
+            width: 55px;
+            height: 55px;
+            object-fit: contain; /* Que no se deforme, jamás. */
+        }
+
+        /* === BARRA DE BÚSQUEDA === */
+        .barra_busqueda {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .barra_busqueda input {
+            width: 90%;              /* Bien ancho */
+            max-width: 600px;        /* Pero tampoco demasiado */
+            padding: 12px;
+            font-size: 18px;
+            border-radius: 18px;     /* Bordes redonditos */
+            border: 2px solid #E0C58F; /* Doradito otra vez */
+            outline: none;           
+        }
+
+        /* === REJILLA DE TARJETAS === */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); 
+            /* Crea columnas automáticas y adaptables */
+            gap: 25px;
+            padding: 20px 40px;
+        }
+
+        /* Cada tarjeta con info del objeto */
+        .tarjeta {
+            background: white;  
+            border-radius: 12px; 
+            border: 2px solid #112250; /* Borde azul elegante */
+            overflow: hidden;
+            transition: 0.2s ease-in-out;
+            color: black;
+        }
+
+        /* Cuando pasas el mouse, BOOOOOMMMM: animación suave */
+        .tarjeta:hover {
+            transform: scale(1.03);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+        }
+
+        /* Imagen de la tarjeta */
+        .tarjeta img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover; /* Que la imagen se vea completa y bonita */
+            border-bottom: 2px solid #112250;
+        }
+
+        /* Contenido interno de la tarjeta */
+        .contenido {
+            padding: 15px;
+        }
+
+        .titulo {
+            font-size: 19px;
+            font-weight: bold;
+            color: #002b5b; /* Azul más vivo */
+        }
+
+        .categoria, .color {
+            font-size: 14px;
+            color: #333; /* Un gris suave para info secundaria */
+            margin-bottom: 6px;
+        }
+
+        .boton {
+            display: inline-block;
+            background: #E0C58F; /* Dorado clásico */
+            padding: 10px 15px;
+            color: black;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .boton:hover {
+            background: #E0C58F; /* Se mantiene dorado */
+        }
+    </style>
+</head>
+
+
+<body>
+
+<!-- === ENCABEZADO CON LOGO Y TÍTULO === -->
+<header>
+  <img class="logo" src="{{ url_for('static', filename='logo.jpeg') }}">
+  <h1>O.R.I.O.</h1>
+</header>
+
+<!-- Título principal del buscador -->
+<h1 style="text-align:center; margin-top:20px; color:#E0C58F;">
+    Motor de búsqueda
+</h1>
+
+<!-- === BARRA DE BÚSQUEDA === -->
+<div class="barra_busqueda">
+    <form method="GET" action="/buscar">
+        <input type="text" name="q" placeholder="Buscar objeto..." value="{{ q }}">
+    </form>
+</div>
+
+<!-- === TARJETAS CON RESULTADOS === -->
+<div class="grid">
+
+{% if resultados %}
+    <!-- Si hay resultados, los mostramos uno por uno -->
+    {% for item in resultados %}
+
+    <div class="tarjeta">
+        <img src="{{ item.IMAGEN }}" alt="Imagen del objeto">
+        <div class="contenido">
+            <div class="titulo">{{ item.NOMBRE }}</div>
+            <div class="categoria">Categoría: {{ item.CATEGORIA }}</div>
+            <div class="color">Color: {{ item.COLOR }}</div>
+
+            <!-- Botón exageradamente elegante -->
+            <a class="boton" href="detalles_reportes.html">Ver detalles</a>
+        </div>
+    </div>
+
+    {% endfor %}
+
+{% else %}
+    <!-- Si no encontró nada... pues lo decimos suavemente -->
+    <p style="padding: 30px; font-size: 18px; color:#817e7e;">
+        No se encontraron resultados
+    </p>
+{% endif %}
+
+</div> 
+
+</body>
+</html>

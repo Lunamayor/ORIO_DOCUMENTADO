@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<!-- Le avisamos al navegador: “Este documento es HTML5, el más actualizado, el más sabroso.” -->
+
+<html lang="es">
+<!-- La página habla español, porque somos gente organizada. -->
+
+<head>
+    <meta charset="UTF-8">
+    <!-- Permitimos tildes, ñ, emojis, todo lo que haga falta. -->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Esto hace que la página no se vea desordenada en celulares. Magia pura. -->
+
+    <title>Detalle del Objeto</title>
+    <!-- Nombre de la pestaña. Muy formal. -->
+
+    <style>
+        /* ======= ESTILOS GENERALES ======= */
+        body {
+            font-family: Arial, sans-serif; /* Letra sencilla y legible */
+            background: #f3f4f6;            /* Fondo gris claro muy elegante */
+            padding: 20px;                  /* Un respiro alrededor de la página */
+        }
+
+        /* ======= CONTENEDOR PRINCIPAL ======= */
+        .contenedor {
+            max-width: 850px;               /* Para que no sea demasiado ancho */
+            margin: auto;                   /* Lo centramos como un campeón */
+            background: white;              /* Fondo blanco para destacar todo */
+            border-radius: 12px;            /* Bordes redonditos, siempre lindos */
+            padding: 20px;
+            border: 3px solid #002b5b;      /* Un borde azul serio y elegante */
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2); /* Súper sombra profesional */
+        }
+
+        /* ======= TÍTULO ======= */
+        h1 {
+            text-align: center;
+            color: #002b5b;                 /* Azul profundo, muy formal */
+        }
+
+        /* ======= IMAGEN PRINCIPAL ======= */
+        .imagen {
+            width: 100%;                    /* Que ocupe todo el ancho */
+            height: 320px;                  /* Altura fija */
+            object-fit: cover;              /* Que no se deforme bajo ninguna circunstancia */
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border: 3px solid #d4af37;      /* Un marco dorado exageradamente hermoso */
+        }
+
+        /* ======= INFORMACIÓN DEL OBJETO ======= */
+        .info {
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        .label {
+            font-weight: bold;              /* Texto destacado */
+            color: #002b5b;                 /* Azul elegante */
+        }
+
+        /* ======= BOTÓN DE VOLVER ======= */
+        .btn-volver {
+            display: block;
+            margin: 20px auto;
+            width: 200px;                   /* Botón grande y clarito */
+            text-align: center;
+            padding: 10px;
+            background: #d4af37;            /* Dorado espectacular */
+            color: black;
+            text-decoration: none;          /* Sin subrayado, feo no */
+            font-weight: bold;
+            border-radius: 8px;
+            border: 2px solid #b89530;      /* Borde dorado más oscuro */
+        }
+
+        .btn-volver:hover {
+            background: #b89530;            /* Oscurece tantito al pasar el mouse */
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ======= CONTENEDOR DEL DETALLE ======= -->
+<div class="contenedor">
+
+    <h1>Detalles del Objeto</h1>
+
+    <!-- Imagen del objeto -->
+    <img class="imagen" src="{{ item.IMAGEN }}" alt="Imagen del objeto">
+
+    <!-- Campos descriptivos, uno por uno -->
+    <p class="info"><span class="label">Nombre:</span> {{ item.NOMBRE }}</p>
+
+    <p class="info"><span class="label">Categoría:</span> {{ item.CATEGORIA }}</p>
+
+    <p class="info"><span class="label">Color:</span> {{ item.COLOR }}</p>
+
+    <p class="info"><span class="label">Fecha Reporte:</span> {{ item.FECHA }}</p>
+
+    <p class="info"><span class="label">Persona que reportó:</span> {{ item.ID_USUARIO }}</p>
+
+    <p class="info">
+        <span class="label">Observaciones:</span><br>
+        {{ item.OBSERVACIONES }}
+    </p>
+
+    <!-- Botón para regresar al buscador -->
+    <a href="/buscar_objetos" class="btn-volver">Volver</a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,185 @@
+:root{
+--royal:#112250;
+--sapphire:#3C507D;
+--swan:#F5F0E9;
+--gold:#E0C58F;
+}
+
+
+/* ============================= */
+/* RESET BÁSICO */
+/* ============================= */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* ============================= */
+/* FONDO GENERAL */
+/* ============================= */
+body{
+    background:#F5F0E9;
+}
+
+/* ============================= */
+/* CONTENEDOR PRINCIPAL */
+/* ============================= */
+.contenedor{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    padding:40px;
+    flex-wrap:wrap;
+}
+
+/* ============================= */
+/* TARJETAS DE PLAN */
+/* ============================= */
+.plan{
+    background:#ffffff;
+    width:300px;
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 5px 15px var(--royal)(0,0,0,0.1);
+    text-align:center;
+    transition:0.3s;
+}
+
+/* EFECTO HOVER */
+.plan:hover{
+    transform:translateY(-8px);
+}
+
+/* ============================= */
+/* ENCABEZADO (COLORES ARRIBA) */
+/* ============================= */
+.header-plan{
+    padding:15px;
+    color:var(--swan);
+    font-weight:bold;
+}
+
+/* COLORES DIFERENTES POR PLAN */
+.standard{
+    background:linear-gradient(to right, var(--sapphire), var(--royal));
+}
+
+.plus{
+    background:linear-gradient(to right,  var(--sapphire), var(--royal));
+}
+
+.premium{
+    background:linear-gradient(to right, var(--sapphire), var(--royal));
+}
+
+/* ============================= */
+/* CONTENIDO */
+/* ============================= */
+.contenido{
+    padding:20px;
+}
+
+/* LOGO */
+.logo{
+    width:60px;
+    height: 60px;
+    margin:5px auto;
+    border-radius:50%;
+    background:var(--gold);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    font-weight:bold;
+
+}
+
+.imagen-plan{
+    width: 100%;   /* ajusta el tamaño dentro del círculo */
+    height: 100%;
+    object-fit: contain; /* mantiene proporción */
+}
+
+/* TITULO */
+.titulo{
+    font-size:20px;
+    margin:10px 0;
+}
+
+/* SUBTITULO */
+.subtitulo{
+    color:gray;
+    font-size:14px;
+}
+
+/* ESTRELLAS */
+.estrellas{
+    color:var(--gold);
+    margin:10px 0;
+}
+
+/* SISTEMAS */
+.sistemas{
+    font-size:13px;
+    color:#777;
+    margin-bottom:10px;
+}
+
+/* ETIQUETA VERDE */
+.etiqueta{
+    background:var(--sapphire);
+    color:#ffffff;
+    padding:5px;
+    border-radius:20px;
+    font-size:13px;
+    margin:10px 0;
+}
+
+/* LISTA */
+.lista{
+    text-align:left;
+    margin-top:15px;
+}
+
+.lista li{
+    margin:8px 0;
+    font-size:14px;
+}
+
+/* SELECT */
+.select{
+    width:100%;
+    padding:10px;
+    margin-top:15px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+/* BOTÓN AMARILLO */
+.boton{
+    background:var(--gold);
+    border:none;
+    padding:12px;
+    width:100%;
+    margin-top:15px;
+    border-radius:25px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+/* PRECIO */
+.precio{
+    margin-top:15px;
+}
+
+.precio-antiguo{
+    text-decoration:line-through;
+    color:gray;
+    font-size:13px;
+}
+
+.precio-nuevo{
+    font-size:22px;
+    font-weight:bold;
+}

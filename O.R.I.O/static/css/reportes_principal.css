@@ -1,0 +1,165 @@
+/* VARIABLES DE COLORES (ps el Tema) */
+:root {
+    --sapphire: #3C507D;      /* Azul profundo */
+    --royal-blue: #112250;    /* Azul oscuro elegante */
+    --quicksand: #E0C58F;     /* Beige cálido */
+    --swan-wing: #F5F0E9;     /* Fondo suave, casi blanco */
+    --shellstone: #D9CBC2;    /* Beige grisáceo */
+}
+
+/* ESTILOS GENERALES DEL BODY */
+body {
+  font-family: "Open Sans", sans-serif;   /* Fuente principal */
+  
+  /* Fondo degradado vertical */
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,           
+    #fcfcfc 10%,          
+    var(--swan-wing) 35%, 
+    var(--shellstone) 65%, 
+    var(--quicksand) 100%
+  );
+
+  color: var(--royal-blue);  /* Color del texto principal */
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;         /* Asegura pantalla completa */
+  display: flex;
+  flex-direction: column;    /* Para que el footer quede abajo */
+}
+
+/* TÍTULO CON IMÁGENES */
+.titulo-container {
+    display: flex;
+    align-items: center;       /* Centra verticalmente imágenes y texto */
+    justify-content: center;   /* Centra todo el bloque */
+    gap: 25px;                 /* Espacio entre imágenes y título */
+    margin-top: 50px;
+}
+
+/* Tamaño de las imágenes del título */
+.titulo-container img {
+    width: 110px;
+    height: 110px;
+    object-fit: contain;       /* Evita deformaciones */
+}
+
+/* Estilo del título principal */
+h1 {
+    font-size: 3.2em;
+    color: var(--royal-blue);
+    font-family: "Playfair Display", serif;  /* Fuente elegante */
+    text-shadow: 2px 2px 6px rgba(17, 34, 80, 0.3); /* Sombra suave */
+    margin: 0;
+}
+
+/* Subtítulo o texto debajo del título */
+p {
+    text-align: center;
+    color: var(--sapphire);
+    font-size: 1.3em;
+    margin-top: 15px;
+    margin-bottom: 40px;
+    font-weight: 500;
+}
+
+/* CONTENEDOR PRINCIPAL */
+.contenedor {
+    width: 70%;
+    max-width: 800px;            /* Limita ancho máximo */
+    margin: 0 auto;              /* Centrado */
+    background-color: var(--quicksand);
+    border-radius: 15px;         /* Bordes redondeados */
+    padding: 40px;
+    box-shadow: 0px 8px 20px rgba(17, 34, 80, 0.3); /* Sombra elegante */
+}
+
+/* Cada bloque dentro del contenedor */
+.bloque {
+    text-align: center;
+    margin-bottom: 40px;
+    background-color: var(--swan-wing);
+    border: 2px solid var(--royal-blue);
+    border-radius: 10px;
+    padding: 30px;
+
+    /* Animación al pasar el mouse */
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+/* Efecto hover del bloque */
+.bloque:hover {
+    transform: scale(1.03);  /* Crece ligeramente */
+    box-shadow: 0px 6px 18px rgba(17, 34, 80, 0.25);
+}
+
+/* Títulos internos */
+h2 {
+    color: var(--royal-blue);
+    font-size: 1.6em;
+    margin-bottom: 15px;
+}
+
+/* Botones tipo enlace */
+a {
+    display: inline-block;
+    background-color: var(--sapphire);
+    color: var(--swan-wing);
+    text-decoration: none;
+    padding: 12px 30px;      /* Botón grande */
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 1em;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+/* Efecto hover del botón */
+a:hover {
+    background-color: var(--royal-blue);
+    transform: scale(1.05);
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    margin-top: auto;  /* Empuja el footer al final */
+    color: var(--swan-wing);
+    font-size: 0.9em;
+    padding: 20px;
+    
+    /* Degradado horizontal */
+    background: linear-gradient(90deg, var(--sapphire), var(--royal-blue));
+}
+
+/*  RESPONSIVE (pantallas pequeñas) */
+@media (max-width: 768px) {
+
+    /* El título y las imágenes se colocan uno debajo del otro */
+    .titulo-container {
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Imágenes más pequeñas en cel */
+    .titulo-container img {
+      width: 60px;
+      height: 60px;
+    }
+
+    /* Título más pequeño */
+    h1 {
+      font-size: 2.4em;
+    }
+
+    /* Texto más pequeño */
+    p {
+      font-size: 1.1em;
+    }
+
+    /* Contenedor más angosto y con menos padding */
+    .contenedor {
+      width: 90%;
+      padding: 25px;
+    }
+}

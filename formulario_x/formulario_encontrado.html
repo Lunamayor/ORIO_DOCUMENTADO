@@ -1,0 +1,114 @@
+{% extends 'base.html' %}
+
+{% block title %}Registrar reporte{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="for_encuentro.css">
+{% endblock %}
+
+{% block content %}
+<div id="malasPracticas">
+
+<div class="form-container">
+
+<div class="back-btn-container">
+<button type="button" class="btn-config back-btn"
+onclick="(document.referrer ? history.back() : window.location='/menu')">
+← Volver
+</button>
+</div>
+
+<div class="form-header">
+<h1>Registrar objeto</h1>
+</div>
+
+<form id="reportForm">
+
+<label>Nombre usuario que reporta</label>
+<input type="text" name="nombre_usuario" maxlength="60" required>
+
+<label>Comentario de reporte</label>
+<textarea name="comentario_reporte" maxlength="1000"
+placeholder="Escriba aquí el detalle del reporte" required></textarea>
+
+<div class="btn-area">
+<button type="submit" class="btn-config">Enviar</button>
+<button type="reset" class="btn-config">Eliminar</button>
+</div>
+
+<div id="MensajeAlerta" style="margin-top:12px;"></div>
+
+</form>
+</div>
+</div>
+
+<script>
+
+const tipo = document.getElementById("tipo_reporte");
+const labelLugar = document.getElementById("label_lugar");
+const labelFecha = document.getElementById("label_fecha");
+
+tipo.addEventListener("change", () => {
+
+if(tipo.value === "perdido"){
+labelLugar.innerText = "Lugar donde se perdió";
+labelFecha.innerText = "Fecha de pérdida";
+}
+
+if(tipo.value === "encontrado"){
+labelLugar.innerText = "Lugar donde encontró el objeto";
+labelFecha.innerText = "Fecha de encuentro";
+}
+
+});
+
+
+const form = document.getElementById('reportForm');
+
+form.addEventListener('submit', async (e) => {
+
+e.preventDefault();
+
+const formData = new FormData(form);
+const mensajeAlerta = document.getElementById('MensajeAlerta');
+
+try{
+
+mensajeAlerta.innerHTML = "Enviando reporte...";
+mensajeAlerta.style.color = "#006bb6";
+
+const response = await fetch('/submit_reporte',{
+method:'POST',
+body:formData
+});
+
+const result = await response.json();
+
+if(result.error){
+mensajeAlerta.innerHTML = result.mensaje;
+mensajeAlerta.style.color = "red";
+}else{
+
+mensajeAlerta.innerHTML = result.mensaje || "Reporte enviado";
+mensajeAlerta.style.color = "green";
+
+form.reset();
+
+setTimeout(()=>{
+window.location.href = "/menu";
+},2000);
+
+}
+
+}catch(error){
+
+mensajeAlerta.innerHTML = "Error al enviar los datos";
+mensajeAlerta.style.color = "red";
+
+}
+
+});
+
+</script>
+
+{% endblock %}

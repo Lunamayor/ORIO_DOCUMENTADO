@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Mi Tienda</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="products">
+        <h2>1. Selecciona tu producto</h2>
+
+        <div class="product" onclick="selectProduct(50000)">
+            <div>
+                <h3>Reporte verificado</h3>
+                <p>Los reportes verificados tendrán prioridad en el buscador</p>
+            </div>
+            <span>$ 50.000</span>
+        </div>
+
+        <div class="product" onclick="selectProduct(120000)">
+            <div>
+                <h3>Reportes prioritarios</h3>
+                <p>Estilo de suscripción mensual con combo que tenga todo incluido + usuario verificado</p>
+            </div>
+            <span>$ 120.000</span>
+        </div>
+
+        <div class="product" onclick="selectProduct(250000)">
+            <div>
+                <h3>Producto 3</h3>
+                <p>Descripción corta</p>
+            </div>
+            <span>$ 250.000</span>
+        </div>
+
+        <h2>2. Elige cómo vas a pagar</h2>
+
+        <div class="payments">
+            <button class="pay">Nequi</button>
+            <button class="pay">Banco agrario</button>
+            <button class="pay">Banco de bogotá</button>
+            <button class="pay">Bancolombia</button>
+        </div>
+
+    </div>
+
+
+    <div class="checkout">
+        <h2>Completa tus datos</h2>
+
+        <p>Total a pagar</p>
+        <h1 id="total">$0</h1>
+
+        <input type="text" placeholder="Tu nombre completo">
+        <input type="email" placeholder="Email">
+        <input type="text" placeholder="Teléfono">
+
+        <button class="paybtn">Ver datos para pagar</button>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

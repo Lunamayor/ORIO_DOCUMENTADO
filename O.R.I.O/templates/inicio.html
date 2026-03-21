@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Iniciar Sesión | O.R.I.O.</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Íconos FontAwesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<!-- Tipografía Bodoni Moda -->
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* -----------------------------------------------------------
+   ICONO DEL LOGO
+----------------------------------------------------------- */
+.logo-icon {
+  width: 70px;
+  height: 70px;
+  border-radius: 12px;
+  border: 2px solid #E0C58F; /* Marco dorado */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #E0C58F;
+  font-size: 35px;
+  background: rgba(255,255,255,0.05); /* Fondo semi-transparente */
+  backdrop-filter: blur(2px); /* Efecto vidrio */
+}
+
+/* -----------------------------------------------------------
+   ESTILOS GENERALES DEL BODY
+----------------------------------------------------------- */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: radial-gradient(circle at top, #3C5B8F, #000); /* Fondo espacial */
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* -----------------------------------------------------------
+   CAPAS DE ESTRELLAS PARA EL FONDO ANIMADO
+----------------------------------------------------------- */
+
+.estrellas, .estrellas2, .estrellas3 {
+  position: fixed;
+  width: 200%;
+  height: 200%;
+  top: 0;
+  left: 0;
+  background-repeat: repeat;
+  animation: moverEstrellas 130s linear infinite; /* Movimiento vertical suave */
+  z-index: -1;
+}
+
+/* Cada capa tiene distintos tamaños y opacidad para efecto de profundidad */
+.estrellas {
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, white, transparent),
+    radial-gradient(2px 2px at 200px 120px, white, transparent),
+    radial-gradient(2px 2px at 400px 220px, white, transparent);
+  opacity: 0.55;
+}
+
+.estrellas2 {
+  background-image:
+    radial-gradient(1px 1px at 100px 60px, white, transparent),
+    radial-gradient(1px 1px at 300px 200px, white, transparent);
+  animation-duration: 190s;
+  opacity: 0.35;
+}
+
+.estrellas3 {
+  background-image:
+    radial-gradient(3px 3px at 150px 90px, white, transparent),
+    radial-gradient(3px 3px at 350px 280px, white, transparent);
+  animation-duration: 260s;
+  opacity: 0.15;
+}
+
+/* Animación del desplazamiento de estrellas */
+@keyframes moverEstrellas {
+  from { transform: translateY(0); }
+  to { transform: translateY(-900px); }
+}
+
+
+/* -----------------------------------------------------------
+   HEADER Y LOGO SUPERIOR
+----------------------------------------------------------- */
+header {
+  padding: 25px 80px;
+  display: flex;
+  align-items: center;
+  background: rgba(0,0,0,0.35); /* Barra negra transparente */
+}
+
+header h1 {
+  font-family: "Bodoni Moda", serif;
+  color: #E0C58F;
+  margin-left: 40px;
+  letter-spacing: 6px;
+  animation: latir 3s ease-in-out infinite; /* Efecto de latido */
+}
+
+/* Animación del título */
+@keyframes latir {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+
+/* -----------------------------------------------------------
+   CONTENEDOR PRINCIPAL
+----------------------------------------------------------- */
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 85px;
+}
+
+
+/* -----------------------------------------------------------
+   TARJETA DE LOGIN
+----------------------------------------------------------- */
+.login-card {
+  width: 430px;
+  background: white;
+  padding: 55px;
+  border-radius: 22px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.45);
+  animation: aparecer 1s ease forwards;
+}
+
+/* Animación de aparición */
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.login-card h2 {
+  text-align: center;
+  margin-bottom: 40px;
+  font-family: "Bodoni Moda", serif;
+  font-size: 30px;
+  color: #112250;
+}
+
+
+/* -----------------------------------------------------------
+   CAMPOS DE FORMULARIO
+----------------------------------------------------------- */
+.campo {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 28px;
+}
+
+.campo label {
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 7px;
+  color: #112250;
+}
+
+.campo input {
+  padding: 15px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+  background: #f9f9f9;
+  transition: 0.35s;
+}
+
+/* Efecto cuando el usuario selecciona el campo */
+.campo input:focus {
+  outline: none;
+  border-color: #E0C58F;
+  box-shadow: 0 0 12px #E0C58F;
+  transform: scale(1.04);
+  background: white;
+}
+
+
+/* -----------------------------------------------------------
+   BOTÓN DE INICIO DE SESIÓN
+----------------------------------------------------------- */
+button {
+  width: 100%;
+  margin-top: 10px;
+  padding: 15px;
+  font-size: 18px;
+  background: #E0C58F;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: "Bodoni Moda", serif;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #b49b63;
+  letter-spacing: 1px;
+  transform: scale(1.06);
+  box-shadow: 0 0 14px #E0C58F;
+}
+
+
+/* -----------------------------------------------------------
+   ENLACE DE REGISTRO
+----------------------------------------------------------- */
+.login-link {
+  text-align: center;
+  margin-top: 30px;
+  font-size: 14px;
+}
+
+.login-link a {
+  color: #3C507D;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+
+/* -----------------------------------------------------------
+   FOOTER
+----------------------------------------------------------- */
+footer {
+  text-align: center;
+  padding: 30px;
+  color: #E0C58F;
+  margin-top: 55px;
+  font-family: "Bodoni Moda", serif;
+}
+
+
+/* -----------------------------------------------------------
+   RESPONSIVE PARA MÓVILES
+----------------------------------------------------------- */
+@media (max-width: 500px) {
+  .login-card { 
+    width: 90%; 
+    padding: 45px; 
+  }
+  header { 
+    padding: 25px 30px; 
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Capas de estrellas animadas -->
+<div class="estrellas"></div>
+<div class="estrellas2"></div>
+<div class="estrellas3"></div>
+
+<!-- HEADER con logo e identidad -->
+<header>
+  <div class="logo-icon"><i class="fas fa-search"></i></div>
+  <h1>O.R.I.O.</h1>
+</header>
+
+<!-- Contenedor general -->
+<div class="container">
+
+  <!-- Tarjeta de inicio de sesión -->
+  <div class="login-card">
+
+    <h2>Iniciar Sesión</h2>
+
+    <!-- Campo: Usuario -->
+    <div class="campo">
+      <label>Usuario o Email</label>
+      <input type="text" placeholder="Ingresa tu usuario o correo" required>
+    </div>
+
+    <!-- Campo: Contraseña -->
+    <div class="campo">
+      <label>Contraseña</label>
+      <input type="password" placeholder="Ingresa tu contraseña" required>
+    </div>
+
+    <!-- Botón principal -->
+    <button>Entrar</button>
+
+    <!-- Link a registro -->
+    <div class="login-link">
+      ¿No tienes cuenta? <a href="/registro">Regístrate</a>
+    </div>
+
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+© 2025 O.R.I.O. Todos los derechos reservados.
+</footer>
+
+</body>
+</html>

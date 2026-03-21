@@ -1,0 +1,328 @@
+/* =========================================================
+   IMPORTACIÓN DE FUENTES DE GOOGLE
+   Se importan dos fuentes:
+   - Poppins (para texto general)
+   - Libre Baskerville (para títulos o contenido elegante)
+   ========================================================= */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Libre+Baskerville:wght@400;700&display=swap');
+
+/* =========================================================
+   VARIABLES GLOBALES (COLORES Y FUENTES DEL DISEÑO)
+   ========================================================= */
+:root {
+    --blue-bg: #112250; /* Azul oscuro usado en el fondo */
+    --gold: #E0C58F; /* Color dorado usado para detalles y botones */
+    --royal: #112250; /* Azul principal del sistema */
+    --font-title: 'Libre Baskerville', serif; /* Fuente para títulos */
+    --font-body: 'Libre Baskerville', serif; /* Fuente para texto */
+}
+
+/* =========================================================
+   RESET GENERAL
+   Elimina márgenes y padding por defecto y usa box-sizing
+   ========================================================= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* =========================================================
+   ESTILOS GENERALES DEL BODY
+   ========================================================= */
+body {
+    margin: 0;
+    min-height: 100vh; /* Altura mínima igual a la pantalla */
+    font-family: 'Poppins', sans-serif; /* Fuente principal */
+
+    /* Fondo compuesto por varios degradados */
+    background:
+        radial-gradient(circle at 20% 20%, #4c6fb7 0%, transparent 35%),
+        radial-gradient(circle at 80% 80%, #1b2d57 0%, transparent 40%),
+        linear-gradient(135deg, #3C5B8F, #112250);
+
+    background-attachment: fixed; /* Mantiene el fondo fijo al hacer scroll */
+}
+
+/* =========================================================
+   CONTENEDOR PRINCIPAL DE LA SECCIÓN
+   ========================================================= */
+#malasPracticas {
+    width: 100%;
+    display: flex;
+    justify-content: center; /* Centra el contenido horizontalmente */
+    padding: 40px 20px;
+    position: relative;
+}
+
+/* =========================================================
+   ESTRELLAS DECORATIVAS DEL FONDO
+   ========================================================= */
+.star {
+    position: absolute;
+    background-color: var(--gold);
+    border-radius: 50%; /* Forma circular */
+    opacity: 0.8;
+    animation: twinkle 2s infinite alternate; /* Animación de brillo */
+    z-index: 1;
+}
+
+/* Animación que hace que las estrellas parpadeen */
+@keyframes twinkle {
+    0% { opacity: 0.2; }
+    50% { opacity: 1; }
+    100% { opacity: 0.2; }
+}
+
+/* =========================================================
+   CONTENEDOR DEL FORMULARIO
+   ========================================================= */
+.form-container {
+    position: relative;
+    z-index: 2; /* Para que esté por encima de las estrellas */
+    background: white;
+    padding: 45px;
+    border-radius: 18px;
+    width: 100%;
+    max-width: 750px; /* Ancho máximo del formulario */
+    box-shadow: 0 15px 30px rgba(0,0,0,.08); /* Sombra suave */
+}
+
+/* =========================================================
+   BOTÓN VOLVER
+   ========================================================= */
+.back-btn-container {
+    margin-bottom: 25px;
+}
+
+/* =========================================================
+   ENCABEZADO DEL FORMULARIO
+   ========================================================= */
+.form-header {
+    display: flex;
+    align-items: center;
+    gap: 15px; /* Espacio entre logo y título */
+    margin-bottom: 25px;
+}
+
+/* Logo del formulario */
+.form-logo {
+    width: 50px;
+    height: 80px;
+    object-fit: contain; /* Ajusta la imagen sin deformarla */
+}
+
+/* Título principal */
+h1 {
+    font-family: var(--font-title);
+    color: var(--royal);
+}
+
+/* =========================================================
+   COLUMNAS DEL FORMULARIO EN PC
+   ========================================================= */
+.form-columns {
+    display: flex;
+    gap: 20px;
+}
+
+/* Columnas izquierda y derecha */
+.left-column,
+.right-column {
+    width: 50%;
+}
+
+/* =========================================================
+   INPUTS DEL FORMULARIO
+   ========================================================= */
+
+/* Etiquetas */
+label {
+    display: block;
+    margin-top: 12px;
+    font-size: 15px;
+    color: var(--royal);
+}
+
+/* Campos de entrada */
+input, textarea, select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 6px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    font-family: var(--font-body);
+}
+
+/* Área de texto */
+textarea {
+    min-height: 110px;
+}
+
+/* =========================================================
+   BOTONES DEL FORMULARIO
+   ========================================================= */
+.btn-area {
+    margin-top: 22px;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+/* Botón principal */
+.btn-config {
+    padding: 10px 24px;
+    background: linear-gradient(135deg, var(--gold), #f2d9a6);
+    color: var(--royal);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: .25s;
+}
+
+/* Hover del botón */
+.btn-config:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(224,197,143,.3);
+}
+
+/* =========================================================
+   MODO OSCURO
+   Cambia los colores cuando el body tiene la clase
+   "modo-oscuro"
+   ========================================================= */
+
+body.modo-oscuro .form-container {
+    background: #2d3748 !important;
+    border: 1px solid #3f4a5c !important;
+}
+
+body.modo-oscuro h1 {
+    color: #E0C58F !important;
+}
+
+body.modo-oscuro label {
+    color: #e8e8e8 !important;
+}
+
+body.modo-oscuro input,
+body.modo-oscuro textarea,
+body.modo-oscuro select {
+    background: #1a1f2e !important;
+    color: #e8e8e8 !important;
+    border: 1px solid #3f4a5c !important;
+}
+
+body.modo-oscuro input::placeholder,
+body.modo-oscuro textarea::placeholder {
+    color: #777 !important;
+}
+
+body.modo-oscuro input:focus,
+body.modo-oscuro textarea:focus,
+body.modo-oscuro select:focus {
+    border-color: #E0C58F !important;
+    box-shadow: 0 0 0 3px rgba(224, 197, 143, 0.1) !important;
+    background: #1a1f2e !important;
+}
+
+body.modo-oscuro select option {
+    background: #2d3748 !important;
+    color: #e8e8e8 !important;
+}
+
+/* Botón volver en modo oscuro */
+body.modo-oscuro .back-btn {
+    background: linear-gradient(135deg, #E0C58F, #d4b77b) !important;
+    color: #0f1419 !important;
+}
+
+body.modo-oscuro .back-btn:hover {
+    box-shadow: 0 6px 16px rgba(224, 197, 143, 0.3) !important;
+}
+
+/* Botones principales en modo oscuro */
+body.modo-oscuro .btn-config {
+    background: linear-gradient(135deg, #E0C58F, #d4b77b) !important;
+    color: #0f1419 !important;
+}
+
+body.modo-oscuro .btn-config:hover {
+    box-shadow: 0 6px 16px rgba(224, 197, 143, 0.3) !important;
+}
+
+/* Estrellas en modo oscuro */
+body.modo-oscuro .star {
+    background-color: #E0C58F !important;
+}
+
+/* =========================================================
+   RESPONSIVE DESIGN
+   Adaptación a diferentes tamaños de pantalla
+   ========================================================= */
+
+/* TABLET */
+@media (max-width: 900px) {
+    .form-container {
+        padding: 35px;
+    }
+}
+
+/* MÓVIL */
+@media (max-width: 700px) {
+
+    /* Cambia columnas a una sola */
+    .form-columns {
+        flex-direction: column;
+    }
+
+    .left-column,
+    .right-column {
+        width: 100%;
+    }
+
+    /* Botones en columna */
+    .btn-area {
+        flex-direction: column;
+    }
+
+    .btn-config {
+        width: 100%;
+    }
+}
+
+/* MÓVIL PEQUEÑO */
+@media (max-width: 480px) {
+
+    #malasPracticas {
+        padding: 20px 10px;
+    }
+
+    .form-container {
+        padding: 25px;
+    }
+
+    /* Encabezado vertical */
+    .form-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    /* Tamaño del título */
+    h1 {
+        font-size: 20px;
+    }
+
+    /* Ajuste del logo */
+    .form-logo {
+        width: 40px;
+        height: 40px;
+    }
+
+    /* Oculta estrellas para mejorar rendimiento en móviles */
+    .star {
+        display: none;
+    }
+}

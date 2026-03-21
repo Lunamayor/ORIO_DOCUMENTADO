@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Comentario | O.R.I.O</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family: Arial;
+    background: linear-gradient(135deg,#3C507D,#112250);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.container{
+    background:#f5f0e9;
+    padding:45px;
+    width:600px;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+.volver{
+    background:#E0C58F;
+    border:none;
+    padding:8px 15px;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+    margin-bottom:20px;
+}
+
+h2{
+    color:#112250;
+    margin-bottom:25px;
+}
+
+label{
+    display:block;
+    margin-bottom:6px;
+    color:#112250;
+    font-weight:600;
+}
+
+input, textarea{
+    width:100%;
+    padding:12px;
+    border-radius:8px;
+    border:1px solid #ccc;
+    margin-bottom:20px;
+    font-size:15px;
+}
+
+textarea{
+    resize:none;
+    height:180px;
+}
+
+.buttons{
+    display:flex;
+    justify-content:space-between;
+}
+
+button{
+    background:#E0C58F;
+    border:none;
+    padding:12px 22px;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+button:hover{
+    opacity:0.9;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<button class="volver">← Volver</button>
+
+<h2>Dejar comentario</h2>
+
+<form id="formComentario">
+
+<label>Nombre</label>
+<input type="text" id="nombre" placeholder="Escribe tu nombre">
+
+<label>Comentario</label>
+<textarea id="comentario" placeholder="Escribe tu comentario..."></textarea>
+
+<div class="buttons">
+<button type="submit">Publicar</button>
+<button type="button" onclick="limpiarCampos()">Eliminar</button>
+</div>
+
+</form>
+
+</div>
+
+<script>
+
+function limpiarCampos(){
+    document.getElementById("nombre").value="";
+    document.getElementById("comentario").value="";
+}
+
+</script>
+
+</body>
+</html>
