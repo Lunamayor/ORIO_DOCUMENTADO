@@ -1,15 +1,16 @@
-:root{
---royal:#112250;
---sapphire:#3C507D;
---swan:#F5F0E9;
---gold:#E0C58F;
+:root {
+    --royal: #112250;
+    --sapphire: #3C507D;
+    --swan: #F5F0E9;
+    --gold: #E0C58F;
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background: VAR(--swan);
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: var(--swan);
     margin: 0;
     padding: 20px;
+    color: var(--royal);
 }
 
 .container {
@@ -19,49 +20,69 @@ body {
 
 .card {
     background: white;
-    padding: 20px;
-    border-radius: 6px;
-    margin-bottom: 15px;
-    border: 1px solid var(--swan);
+    padding: 30px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    border: 1.5px solid var(--gold);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
 }
 
 h2 {
     font-size: 18px;
     margin-bottom: 10px;
+    color: var(--royal);
+    font-weight: 700;
 }
 
 .empresa {
     font-size: 14px;
+    margin-bottom: 20px;
 }
 
 .empresa a {
-    color: #2a7ae2;
+    color: var(--sapphire);
     text-decoration: none;
+    font-weight: bold;
+}
+
+.empresa a:hover {
+    text-decoration: underline;
 }
 
 label {
     display: block;
-    margin-top: 15px;
+    margin-top: 18px;
     font-size: 14px;
+    font-weight: 700;
 }
 
 input, select {
     width: 100%;
-    padding: 10px;
-    margin-top: 5px;
-    border-radius: 4px;
-    border: 1px solid #ccc;
+    padding: 12px;
+    margin-top: 6px;
+    border-radius: 6px;
+    border: 1px solid #dcdcdc;
     font-size: 14px;
+    box-sizing: border-box;
+    transition: all 0.3s;
+}
+
+input:focus, select:focus {
+    border-color: var(--sapphire);
+    outline: none;
+    background-color: #f9faff;
 }
 
 small {
+    display: block;
+    margin-top: 5px;
     font-size: 12px;
-    color: gray;
+    color: #666;
 }
 
 .row {
     display: flex;
-    gap: 10px;
+    gap: 15px;
 }
 
 .row div {
@@ -71,43 +92,50 @@ small {
 .checkbox {
     display: flex;
     align-items: flex-start;
-    gap: 10px;
-    margin-top: 12px;
+    gap: 12px;
+    margin-top: 25px;
     font-size: 13px;
-    color: #333;
-}
-
-.checkbox input {
-    margin: 0;
-    margin-top: 4px; /* 👈 lo baja apenas para alinearlo perfecto */
-    width: 14px;
-    height: 14px;
-    cursor: pointer;
-}
-
-.checkbox label {
     line-height: 1.5;
 }
 
+.checkbox input {
+    margin-top: 4px;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
 .checkbox a {
-    color: var(--royal);
+    color: var(--sapphire);
+    font-weight: bold;
     text-decoration: none;
 }
 
-/* BOTÓN EXACTO */
+/* BOTÓN PERSONALIZADO */
 button {
     width: 100%;
-    margin-top: 20px;
-    padding: 14px;
-    background: var(--gold); /* 👈 verde tipo imagen */
+    margin-top: 25px;
+    padding: 15px;
+    background: var(--royal);
     border: none;
-    color: var(--royal);
-    font-size: 14px;
-    border-radius: 4px;
+    color: white;
+    font-size: 15px;
+    border-radius: 6px;
     cursor: pointer;
-    font-weight: 500;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
 }
 
 button:hover {
-    background: #1fa080;
+    background: var(--sapphire);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(17, 34, 80, 0.2);
+}
+
+/* Estilo para la sección 2 deshabilitada */
+.card-disabled h2 {
+    color: #999;
 }

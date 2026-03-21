@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facturación O.R.I.O.</title>
+    <link rel="stylesheet" href="form_empresa.css">
+</head>
+<body>
+
+<div class="container">
+    <div class="card">
+        <h2>1. Introduce tu información de facturación</h2>
+        <p class="empresa">¿Estás comprando para un particular? <a href="#">Haz clic aquí</a></p>
+
+        <form id="formulario-facturacion">
+            <label for="email">Email*</label>
+            <input type="email" id="email" required>
+            <small>Enviaremos las instrucciones y los detalles de la compra a este correo electrónico</small>
+
+            <label for="empresa">Nombre de la empresa*</label>
+            <input type="text" id="empresa" required>
+
+            <label for="rut">Rol Único Tributario</label>
+            <input type="text" id="rut">
+
+            <label for="pais">País*</label>
+           <select>
+    <option>Colombia</option>
+    <option>México</option>
+    <option>Argentina</option>
+    <option>Chile</option>
+    <option>Perú</option>
+    <option>Ecuador</option>
+    <option>Venezuela</option>
+    <option>España</option>
+    <option>Estados Unidos</option>
+    <option>Canadá</option>
+    <option>Brasil</option>
+    <option>Uruguay</option>
+    <option>Paraguay</option>
+    <option>Bolivia</option>
+    <option>Costa Rica</option>
+</select>
+
+            <div class="row">
+                <div>
+                    <label for="nombre">Nombre*</label>
+                    <input type="text" id="nombre" required>
+                </div>
+                <div>
+                    <label for="apellidos">Apellidos*</label>
+                    <input type="text" id="apellidos" required>
+                </div>
+            </div>
+
+            <label for="telefono">Número de teléfono*</label>
+            <input type="tel" id="telefono" required>
+
+            <label for="direccion">Dirección*</label>
+            <input type="text" id="direccion" placeholder="Ejemplo: Balderas 77, departamento 3, Colonia Centro" required>
+
+            <div class="row">
+                <div style="flex: 0.4;">
+                    <label for="cp">Código postal*</label>
+                    <input type="text" id="cp" required>
+                </div>
+                <div>
+                    <label for="ciudad">Ciudad*</label>
+                    <input type="text" id="ciudad" required>
+                </div>
+            </div>
+
+            <div class="checkbox">
+                <input type="checkbox" id="marketing">
+                <label for="marketing">
+                    <strong>Ofertas de marketing (opcional):</strong><br>
+                    Autorizo a O.R.I.O. informarme acerca de ofertas especiales, noticias relevantes y eventos según la 
+                    <a href="#">Política de privacidad</a>.
+                </label>
+            </div>
+
+            <button type="submit">Continuar al siguiente paso</button>
+        </form>
+    </div>
+</div>
+
+<script src="form_empresa.js"></script>
+</body>
+</html>
