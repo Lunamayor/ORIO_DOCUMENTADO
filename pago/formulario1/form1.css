@@ -1,78 +1,125 @@
+/* ==========================================
+   VARIABLES GLOBALES (PALETA DE COLORES)
+   Se definen colores reutilizables para
+   mantener coherencia visual en todo el diseño
+========================================== */
 :root {
-    --royal: #112250;
-    --sapphire: #3C507D;
-    --swan: #F5F0E9;
-    --gold: #E0C58F;
+    --royal: #112250;      /* Azul oscuro principal */
+    --sapphire: #3C507D;   /* Azul secundario */
+    --swan: #F5F0E9;       /* Color de fondo claro */
+    --gold: #E0C58F;       /* Color dorado para acentos */
 }
 
+/* ==========================================
+   FIX GLOBAL (ANTI DESBORDE)
+   box-sizing evita que padding y border
+   aumenten el tamaño real del elemento
+========================================== */
+*{
+    box-sizing: border-box;
+}
+
+/* Evita scroll horizontal accidental */
+html, body{
+    width: 100%;
+    overflow-x: hidden;
+}
+
+/* ==========================================
+   ESTILO GENERAL DEL BODY
+   Define tipografía, fondo y color base
+========================================== */
 body {
-    font-family: 'Segoe UI', Arial, sans-serif;
-    background-color: var(--swan);
-    margin: 0;
-    padding: 20px;
-    color: var(--royal);
+    font-family: 'Segoe UI', Arial, sans-serif; /* Fuente principal */
+    background-color: var(--swan); /* Fondo general */
+    margin: 0; /* Elimina margen por defecto */
+    padding: 20px; /* Espaciado exterior */
+    color: var(--royal); /* Color principal del texto */
 }
 
+/* ==========================================
+   CONTENEDOR PRINCIPAL
+   Centra el formulario y limita su ancho
+========================================== */
 .container {
-    max-width: 600px;
-    margin: auto;
+    width: 100%;          /* Ocupa todo el ancho disponible */
+    max-width: 600px;     /* Máximo 600px en pantallas grandes */
+    margin: 0 auto;       /* Centrado horizontal */
 }
 
+/* ==========================================
+   TARJETA DEL FORMULARIO (CARD)
+   Contenedor visual con sombra y bordes
+========================================== */
 .card {
-    background: white;
-    padding: 30px;
-    border-radius: 12px;
-    margin-bottom: 20px;
-    border: 1.5px solid var(--gold);
-    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    width: 100%;
+    background: white; /* Fondo blanco */
+    padding: 30px; /* Espaciado interno */
+    border-radius: 12px; /* Bordes redondeados */
+    margin-bottom: 20px; /* Separación inferior */
+    border: 1.5px solid var(--gold); /* Borde decorativo */
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05); /* Sombra suave */
 }
 
+/* ==========================================
+   TEXTOS Y TÍTULOS
+========================================== */
 h2 {
     font-size: 18px;
     margin-bottom: 10px;
     color: var(--royal);
-    font-weight: 700;
+    font-weight: 700; /* Negrita */
 }
 
+/* Sección empresa (texto pequeño informativo) */
 .empresa {
     font-size: 14px;
     margin-bottom: 20px;
 }
 
+/* Estilo de enlaces */
 .empresa a {
     color: var(--sapphire);
     text-decoration: none;
     font-weight: bold;
 }
 
+/* Efecto hover en enlaces */
 .empresa a:hover {
     text-decoration: underline;
 }
 
+/* ==========================================
+   FORMULARIO
+========================================== */
+
+/* Etiquetas de los campos */
 label {
-    display: block;
+    display: block; /* Cada label ocupa línea completa */
     margin-top: 18px;
     font-size: 14px;
     font-weight: 700;
 }
 
+/* Inputs y select */
 input, select {
-    width: 100%;
+    width: 100%; /* Ocupan todo el ancho */
     padding: 12px;
     margin-top: 6px;
     border-radius: 6px;
     border: 1px solid #dcdcdc;
     font-size: 14px;
-    box-sizing: border-box;
-    transition: all 0.3s;
+    transition: all 0.3s; /* Transición suave */
 }
 
+/* Estado activo (cuando el usuario escribe) */
 input:focus, select:focus {
     border-color: var(--sapphire);
-    outline: none;
+    outline: none; /* Quita borde azul por defecto */
     background-color: #f9faff;
 }
 
+/* Texto pequeño de ayuda debajo de inputs */
 small {
     display: block;
     margin-top: 5px;
@@ -80,15 +127,26 @@ small {
     color: #666;
 }
 
+/* ==========================================
+   FILAS FLEXIBLES (.row)
+   Permite colocar campos en la misma línea
+========================================== */
 .row {
-    display: flex;
-    gap: 15px;
+    display: flex; /* Activa Flexbox */
+    gap: 15px; /* Espacio entre columnas */
+    width: 100%;
 }
 
+/* Columnas internas */
 .row div {
-    flex: 1;
+    flex: 1; /* Cada columna ocupa espacio proporcional */
+    width: 100%;
 }
 
+/* ==========================================
+   CHECKBOX
+   Alineación horizontal del checkbox
+========================================== */
 .checkbox {
     display: flex;
     align-items: flex-start;
@@ -98,21 +156,25 @@ small {
     line-height: 1.5;
 }
 
+/* Tamaño del checkbox */
 .checkbox input {
     margin-top: 4px;
     width: 18px;
     height: 18px;
-    flex-shrink: 0;
+    flex-shrink: 0; /* Evita que se reduzca */
     cursor: pointer;
 }
 
+/* Enlaces dentro del checkbox */
 .checkbox a {
     color: var(--sapphire);
     font-weight: bold;
     text-decoration: none;
 }
 
-/* BOTÓN PERSONALIZADO */
+/* ==========================================
+   BOTÓN PRINCIPAL
+========================================== */
 button {
     width: 100%;
     margin-top: 25px;
@@ -129,13 +191,68 @@ button {
     transition: all 0.3s ease;
 }
 
+/* Efecto hover */
 button:hover {
     background: var(--sapphire);
     transform: translateY(-1px);
     box-shadow: 0 4px 12px rgba(17, 34, 80, 0.2);
 }
 
-/* Estilo para la sección 2 deshabilitada */
+/* ==========================================
+   SECCIÓN DESHABILITADA
+   Cambia el color del título cuando
+   la tarjeta está en estado inactivo
+========================================== */
 .card-disabled h2 {
     color: #999;
+}
+
+/* ==========================================
+   RESPONSIVE MÓVIL
+   Ajustes para pantallas menores a 768px
+========================================== */
+@media (max-width: 768px){
+
+    /* Reduce padding general */
+    body{
+        padding: 12px;
+    }
+
+    /* Contenedor ocupa todo el ancho */
+    .container{
+        max-width: 100%;
+    }
+
+    /* Reduce padding interno de la tarjeta */
+    .card{
+        padding: 20px;
+        border-radius: 14px;
+    }
+
+    /* Título ligeramente más pequeño */
+    h2{
+        font-size: 17px;
+    }
+
+    /* Las columnas pasan a vertical */
+    .row{
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    /* Evita zoom automático en móviles reales */
+    input, select{
+        font-size: 16px;
+    }
+
+    /* Texto más compacto */
+    .checkbox{
+        font-size: 12px;
+    }
+
+    /* Botón más cómodo para tocar */
+    button{
+        padding: 16px;
+        font-size: 14px;
+    }
 }

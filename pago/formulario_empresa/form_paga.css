@@ -1,0 +1,248 @@
+/* ==========================================
+   VARIABLES GLOBALES (COLORES DEL PROYECTO)
+========================================== */
+:root {
+    --royal: #112250;      /* Color principal oscuro */
+    --sapphire: #3C507D;   /* Color secundario */
+    --swan: #F5F0E9;       /* Color de fondo general */
+    --gold: #E0C58F;       /* Color de bordes/acento */
+}
+
+/* ==========================================
+   CONFIGURACIÓN GLOBAL
+========================================== */
+
+/* Hace que padding y border no aumenten el ancho real del elemento */
+*{
+    box-sizing: border-box;
+}
+
+/* Elimina márgenes por defecto y evita scroll lateral */
+html, body{
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    overflow-x: hidden;
+}
+
+/* ==========================================
+   ESTILO GENERAL DEL BODY
+========================================== */
+body {
+    font-family: 'Segoe UI', Arial, sans-serif; /* Tipografía principal */
+    background-color: var(--swan); /* Fondo general */
+    padding: 10px; /* Espaciado exterior */
+    color: var(--royal); /* Color principal del texto */
+}
+
+/* ==========================================
+   CONTENEDOR PRINCIPAL
+========================================== */
+.container {
+    width: 100%;          /* Ocupa todo el ancho disponible */
+    max-width: 600px;     /* Pero no supera 600px en pantallas grandes */
+    margin: 0 auto;       /* Centrado horizontal */
+}
+
+/* ==========================================
+   TARJETA (CARD DEL FORMULARIO)
+========================================== */
+.card {
+    width: 100%;
+    background: white; /* Fondo blanco */
+    padding: 30px;     /* Espaciado interno */
+    border-radius: 12px; /* Bordes redondeados */
+    margin-bottom: 20px; /* Separación inferior */
+    border: 1.5px solid var(--gold); /* Borde decorativo */
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05); /* Sombra suave */
+}
+
+/* ==========================================
+   TÍTULOS
+========================================== */
+h2 {
+    font-size: 18px;
+    margin-bottom: 10px;
+    font-weight: 700; /* Negrita */
+    color: var(--royal);
+}
+
+/* ==========================================
+   SECCIÓN EMPRESA (ENLACES)
+========================================== */
+.empresa { 
+    font-size: 14px; 
+    margin-bottom: 20px; 
+}
+
+.empresa a { 
+    color: var(--sapphire); 
+    text-decoration: none; 
+    font-weight: bold; 
+}
+
+/* ==========================================
+   ETIQUETAS DEL FORMULARIO
+========================================== */
+label {
+    display: block;       /* Cada label en su propia línea */
+    margin-top: 18px;     /* Espaciado superior */
+    font-size: 14px;
+    font-weight: 700;     /* Negrita */
+}
+
+/* ==========================================
+   INPUTS Y SELECT
+========================================== */
+input, select {
+    width: 100%;          /* Ocupan todo el ancho */
+    padding: 12px;        /* Espaciado interno */
+    margin-top: 6px;      /* Separación del label */
+    border-radius: 6px;   /* Bordes redondeados */
+    border: 1px solid #dcdcdc;
+    font-size: 14px;
+}
+
+/* Efecto cuando el usuario escribe */
+input:focus { 
+    border-color: var(--sapphire); 
+    outline: none; 
+    background-color: #f9faff; 
+}
+
+/* Texto pequeño de ayuda */
+small { 
+    display: block; 
+    margin-top: 5px; 
+    font-size: 12px; 
+    color: #666; 
+}
+
+/* ==========================================
+   FILAS FLEXIBLES (CAMPOS EN LA MISMA LÍNEA)
+========================================== */
+.row { 
+    display: flex;        /* Activa Flexbox */
+    gap: 15px;            /* Espacio entre columnas */
+    flex-wrap: wrap;      /* Evita que se rompa el ancho */
+}
+
+/* Cada columna dentro de .row */
+.row div { 
+    flex: 1 1 0;          /* Crecen proporcionalmente */
+    min-width: 0;         /* Evita desbordes en flex */
+}
+
+/* ==========================================
+   CHECKBOX
+========================================== */
+.checkbox { 
+    display: flex; 
+    align-items: flex-start; 
+    gap: 12px; 
+    margin-top: 25px; 
+    font-size: 13px; 
+    line-height: 1.5; 
+}
+
+.checkbox input { 
+    margin-top: 4px; 
+    width: 18px; 
+    height: 18px; 
+    flex-shrink: 0; /* Evita que se reduzca */
+}
+
+/* ==========================================
+   LISTA RESUMEN
+========================================== */
+.summary-list p { 
+    font-size: 14px; 
+    margin: 10px 0; 
+    color: var(--sapphire); 
+}
+
+/* Etiquetas del resumen alineadas */
+.summary-list strong { 
+    color: var(--royal); 
+    display: inline-block; 
+    width: 100px; 
+}
+
+/* ==========================================
+   BOTÓN PRINCIPAL
+========================================== */
+button {
+    width: 100%;
+    margin-top: 25px;
+    padding: 15px;
+    background: var(--royal);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    text-transform: uppercase;
+    transition: all 0.2s;
+}
+
+/* Efecto hover */
+button:hover { 
+    background: var(--sapphire); 
+    transform: translateY(-2px); 
+}
+
+/* ==========================================
+   RESPONSIVE PARA MÓVIL
+========================================== */
+@media (max-width: 768px){
+
+    /* Ajuste de padding en móvil */
+    body{
+        padding: 12px;
+    }
+
+    /* El contenedor ocupa todo el ancho */
+    .container{
+        max-width: 100%;
+    }
+
+    /* Reduce padding interno en móvil */
+    .card{
+        padding: 20px;
+        border-radius: 14px;
+    }
+
+    /* Título ligeramente más pequeño */
+    h2{
+        font-size: 17px;
+    }
+
+    /* Las columnas pasan a vertical */
+    .row{
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    /* Evita zoom automático en móviles reales */
+    input, select{
+        font-size: 16px;
+    }
+
+    /* Texto más compacto */
+    .checkbox{
+        font-size: 12px;
+    }
+
+    /* Ajuste del resumen en móvil */
+    .summary-list strong{
+        width: auto;
+        display: block;
+        margin-bottom: 3px;
+    }
+
+    /* Botón más cómodo para tocar */
+    button{
+        padding: 16px;
+        font-size: 14px;
+    }
+}

@@ -1,23 +1,30 @@
+/* ==========================================
+   VARIABLES GLOBALES (COLORES DEL SISTEMA)
+   Se definen colores reutilizables
+========================================== */
 :root{
---royal:#112250;
---sapphire:#3C507D;
---swan:#F5F0E9;
---gold:#E0C58F;
+--royal:#112250;      /* Azul oscuro principal */
+--sapphire:#3C507D;   /* Azul secundario */
+--swan:#F5F0E9;       /* Fondo claro */
+--gold:#E0C58F;       /* Dorado/acento */
 }
 
 
 /* ============================= */
 /* RESET BÁSICO */
+/* Elimina márgenes por defecto
+   y aplica box-sizing global */
 /* ============================= */
 *{
     margin:0;
     padding:0;
     box-sizing:border-box;
-    font-family: Arial, sans-serif;
+    font-family: Arial, sans-serif; /* Fuente general */
 }
 
 /* ============================= */
 /* FONDO GENERAL */
+/* Aplica color base del sitio */
 /* ============================= */
 body{
     background:#F5F0E9;
@@ -25,35 +32,38 @@ body{
 
 /* ============================= */
 /* CONTENEDOR PRINCIPAL */
+/* Organiza las tarjetas en fila */
 /* ============================= */
 .contenedor{
-    display:flex;
-    justify-content:center;
-    gap:20px;
-    padding:40px;
-    flex-wrap:wrap;
+    display:flex;              /* Activa Flexbox */
+    justify-content:center;    /* Centra horizontalmente */
+    gap:20px;                  /* Espacio entre tarjetas */
+    padding:40px;              /* Espacio exterior */
+    flex-wrap:wrap;            /* Permite salto a otra línea */
 }
 
 /* ============================= */
 /* TARJETAS DE PLAN */
+/* Diseño tipo card */
 /* ============================= */
 .plan{
     background:#ffffff;
-    width:300px;
+    width:300px;               /* Ancho fijo en desktop */
     border-radius:10px;
-    overflow:hidden;
-    box-shadow:0 5px 15px var(--royal)(0,0,0,0.1);
+    overflow:hidden;           /* Oculta desbordes */
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
     text-align:center;
-    transition:0.3s;
+    transition:0.3s;           /* Animación suave */
 }
 
-/* EFECTO HOVER */
+/* EFECTO HOVER (Elevación) */
 .plan:hover{
     transform:translateY(-8px);
 }
 
 /* ============================= */
-/* ENCABEZADO (COLORES ARRIBA) */
+/* ENCABEZADO DEL PLAN */
+/* Parte superior con degradado */
 /* ============================= */
 .header-plan{
     padding:15px;
@@ -61,7 +71,8 @@ body{
     font-weight:bold;
 }
 
-/* COLORES DIFERENTES POR PLAN */
+/* COLORES DIFERENTES POR PLAN
+   (Actualmente todos usan el mismo degradado) */
 .standard{
     background:linear-gradient(to right, var(--sapphire), var(--royal));
 }
@@ -75,59 +86,64 @@ body{
 }
 
 /* ============================= */
-/* CONTENIDO */
+/* CONTENIDO INTERNO */
 /* ============================= */
 .contenido{
     padding:20px;
 }
 
-/* LOGO */
+/* ============================= */
+/* LOGO CIRCULAR */
+/* ============================= */
 .logo{
     width:60px;
     height: 60px;
     margin:5px auto;
-    border-radius:50%;
+    border-radius:50%;         /* Forma circular */
     background:var(--gold);
-    display:flex;
+    display:flex;              /* Centra imagen interna */
     align-items:center;
     justify-content:center;
     color:white;
     font-weight:bold;
-
 }
 
+/* Imagen dentro del círculo */
 .imagen-plan{
-    width: 100%;   /* ajusta el tamaño dentro del círculo */
+    width: 100%;
     height: 100%;
-    object-fit: contain; /* mantiene proporción */
+    object-fit: contain;       /* Mantiene proporción */
 }
 
-/* TITULO */
+/* ============================= */
+/* TITULOS Y TEXTOS */
+/* ============================= */
 .titulo{
     font-size:20px;
     margin:10px 0;
 }
 
-/* SUBTITULO */
 .subtitulo{
     color:gray;
     font-size:14px;
 }
 
-/* ESTRELLAS */
+/* Estrellas decorativas */
 .estrellas{
     color:var(--gold);
     margin:10px 0;
 }
 
-/* SISTEMAS */
+/* Sistemas compatibles */
 .sistemas{
     font-size:13px;
     color:#777;
     margin-bottom:10px;
 }
 
-/* ETIQUETA VERDE */
+/* ============================= */
+/* ETIQUETA DESTACADA */
+/* ============================= */
 .etiqueta{
     background:var(--sapphire);
     color:#ffffff;
@@ -137,7 +153,9 @@ body{
     margin:10px 0;
 }
 
-/* LISTA */
+/* ============================= */
+/* LISTA DE BENEFICIOS */
+/* ============================= */
 .lista{
     text-align:left;
     margin-top:15px;
@@ -148,7 +166,9 @@ body{
     font-size:14px;
 }
 
-/* SELECT */
+/* ============================= */
+/* SELECT (Selector de opciones) */
+/* ============================= */
 .select{
     width:100%;
     padding:10px;
@@ -156,25 +176,30 @@ body{
     border:1px solid #ccc;
     border-radius:5px;
 }
-/* BOTÓN AMARILLO */
+
+/* ============================= */
+/* BOTÓN PRINCIPAL */
+/* ============================= */
 .boton{
     background:var(--gold);
     border:none;
     padding:12px;
     width:100%;
     margin-top:15px;
-    border-radius:25px;
+    border-radius:25px;  /* Estilo píldora */
     font-weight:bold;
     cursor:pointer;
 }
 
+/* ============================= */
 /* PRECIO */
+/* ============================= */
 .precio{
     margin-top:15px;
 }
 
 .precio-antiguo{
-    text-decoration:line-through;
+    text-decoration:line-through; /* Precio tachado */
     color:gray;
     font-size:13px;
 }
@@ -182,4 +207,46 @@ body{
 .precio-nuevo{
     font-size:22px;
     font-weight:bold;
+}
+
+/* =============================== */
+/* RESPONSIVE MOVIL PLANES */
+/* Ajustes para pantallas pequeñas */
+/* =============================== */
+@media (max-width: 768px){
+
+    .contenedor{
+        padding: 20px;   /* Reduce espacio exterior */
+        gap: 15px;       /* Reduce separación */
+    }
+
+    .plan{
+        width: 100%;     /* Ocupa todo el ancho */
+        max-width: 380px;/* Límite visual agradable */
+    }
+
+    .contenido{
+        padding: 18px;
+    }
+
+    .titulo{
+        font-size: 18px;
+    }
+
+    .subtitulo{
+        font-size: 13px;
+    }
+
+    .lista li{
+        font-size: 13px;
+    }
+
+    .precio-nuevo{
+        font-size: 20px;
+    }
+
+    .boton{
+        padding: 14px;
+        font-size: 14px;
+    }
 }

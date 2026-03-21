@@ -1,49 +1,76 @@
 <!DOCTYPE html>
+<!-- ==========================================
+     DECLARACIÓN DEL DOCUMENTO HTML5
+========================================== -->
 <html lang="es">
 <head>
+    <!-- Codificación de caracteres -->
     <meta charset="UTF-8">
+
+    <!-- Responsive para móviles -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Título de la pestaña -->
     <title>Formulario de Facturación</title>
+
+    <!-- Archivo CSS externo -->
     <link rel="stylesheet" href="form1.css">
 </head>
+
 <body>
 
+<!-- ==========================================
+     CONTENEDOR PRINCIPAL
+     Centra el formulario en la página
+========================================== -->
 <div class="container">
 
-    <!-- SECCIÓN 1 -->
+    <!-- ==========================================
+         TARJETA DEL FORMULARIO
+         Sección de información de facturación
+    ========================================== -->
     <div class="card">
         <h2>1. Introduce tu información de facturación</h2>
 
+        <!-- Enlace para compra empresarial -->
         <p class="empresa">
-            ¿Estás comprando para una empresa? 
-            <a href="#">Haz clic aquí</a>
+            ¿Estás comprando para una empresa?
+            <a href="../formulario_empresa/for_paga.html">Haz clic aquí</a>
         </p>
-
+        
+        <!-- ==========================================
+             FORMULARIO
+        ========================================== -->
         <form id="formulario">
 
+            <!-- EMAIL -->
             <label>Email*</label>
-            <input type="email" placeholder="">
+            <input type="email">
+            <small>
+                Enviaremos las instrucciones y los detalles de la compra a este correo electrónico
+            </small>
 
-            <small>Enviaremos las instrucciones y los detalles de la compra a este correo electrónico</small>
-
+            <!-- PAÍS -->
             <label for="pais">País*</label>
-                <select>
-                    <option>Colombia</option>
-                    <option>México</option>
-                    <option>Argentina</option>
-                    <option>Chile</option>
-                    <option>Perú</option>
-                    <option>Ecuador</option>
-                    <option>Venezuela</option>
-                    <option>España</option>
-                    <option>Estados Unidos</option>
-                    <option>Canadá</option>
-                    <option>Brasil</option>
-                    <option>Uruguay</option>
-                    <option>Paraguay</option>
-                    <option>Bolivia</option>
-                    <option>Costa Rica</option>
-                </select>
+            <select>
+                <option>Colombia</option>
+                <option>México</option>
+                <option>Argentina</option>
+                <option>Chile</option>
+                <option>Perú</option>
+                <option>Ecuador</option>
+                <option>Venezuela</option>
+                <option>España</option>
+                <option>Estados Unidos</option>
+                <option>Canadá</option>
+                <option>Brasil</option>
+                <option>Uruguay</option>
+                <option>Paraguay</option>
+                <option>Bolivia</option>
+                <option>Costa Rica</option>
+            </select>
 
+            <!-- NOMBRE Y APELLIDOS EN UNA FILA -->
             <div class="row">
                 <div>
                     <label>Nombre*</label>
@@ -56,9 +83,11 @@
                 </div>
             </div>
 
+            <!-- DIRECCIÓN -->
             <label>Dirección*</label>
             <input type="text" placeholder="Ejemplo: Balderas 77, departamento 3, Colonia Centro">
 
+            <!-- CÓDIGO POSTAL Y CIUDAD -->
             <div class="row">
                 <div>
                     <label>Código postal*</label>
@@ -71,20 +100,29 @@
                 </div>
             </div>
 
+            <!-- CHECKBOX DE AUTORIZACIÓN -->
             <div class="checkbox">
                 <input type="checkbox" id="marketing">
                 <label for="marketing">
-                    Autorizo a O.R.I.O. informarme acerca de ofertas especiales personalizadas, análisis, encuestas, recordatorios de realización de pedidos, noticias relevantes y eventos. Entiendo y acepto que mis datos se almacenarán y se transmitirán tal como se describe en la 
+                    Autorizo a O.R.I.O. informarme acerca de ofertas especiales personalizadas,
+                    análisis, encuestas, recordatorios de realización de pedidos, noticias
+                    relevantes y eventos. Entiendo y acepto que mis datos se almacenarán y se
+                    transmitirán tal como se describe en la 
                     <a href="#">Política de privacidad</a>
                 </label>
             </div>
 
-            <button type="submit">Continuar con el siguiente paso</button>
+            <!-- BOTÓN DE ENVÍO -->
+            <button type="submit">
+                Continuar con el siguiente paso
+            </button>
 
         </form>
     </div>
 </div>
 
+<!-- Archivo JavaScript -->
 <script src="form1.js"></script>
+
 </body>
 </html>
