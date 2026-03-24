@@ -42,7 +42,8 @@
             <p>Paga desde tu celular</p>
 
             <!-- Botón de acción -->
-            <button class="boton-pago">Seleccionar</button>
+            <button class="boton-pago" onclick="abrirPago('nequi')">Seleccionar</button>
+
         </div>
 
 
@@ -57,7 +58,7 @@
 
             <h3>PayPal</h3>
             <p>Pago seguro online</p>
-            <button class="boton-pago">Seleccionar</button>
+            <button class="boton-pago" onclick="abrirPago('paypal')">Seleccionar</button>
         </div>
 
 
@@ -72,7 +73,7 @@
 
             <h3>Bancolombia</h3>
             <p>Transferencia bancaria</p>
-            <button class="boton-pago">Seleccionar</button>
+            <button class="boton-pago" onclick="abrirPago('bancolombia')">Seleccionar</button>
         </div>
 
 
@@ -87,10 +88,75 @@
 
             <h3>Efecty</h3>
             <p>Pago en efectivo</p>
-            <button class="boton-pago">Seleccionar</button>
+            <button class="boton-pago" onclick="abrirPago('efecty')">Seleccionar</button>
         </div>
 
-   </div>
+         <div id="escena-detalle" class="layout-vertical" style="display: none;">
+            
+            <div class="tarjeta-formulario">
+                <button onclick="volverAtras()" class="btn-volver">← Volver a métodos</button>
+                <div id="preguntas-dinamicas">
+                    </div>
+            </div>
 
+            <div class="tarjeta-menu-lateral">
+                <h4>Cambiar método:</h4>
+                <div class="opcion-mini" onclick="actualizarPreguntas('nequi')">Nequi</div>
+                <div class="opcion-mini" onclick="actualizarPreguntas('paypal')">PayPal</div>
+                <div class="opcion-mini" onclick="actualizarPreguntas('bancolombia')">Bancolombia</div>
+                <div class="opcion-mini" onclick="actualizarPreguntas('efecty')">Efecty</div>
+        </div>
+
+    </div>
+
+
+    <div class="container">
+
+    <div id="seccion-planes" class="grid-planes">
+        <div class="plan-card">
+            <h3>Reporte Verificado</h3>
+            <p>COP 15.000</p>
+            <button class="btn-plan" onclick="irAFacturacion('verificado')">AHORRA UN 37%</button>
+        </div>
+        </div>
+
+    <div id="seccion-pago" class="layout-pago-dinamico" style="display: none;">
+        
+        <div class="columna-izquierda">
+            <div class="card-blanca">
+                <div id="formulario-dinamico">
+                    </div>
+            </div>
+        </div>
+
+        <div class="columna-derecha">
+            <div class="tarjeta-metodos-mini">
+                <h4>Métodos de Pago</h4>
+                
+                <div class="metodo-item" onclick="mostrarFormularioPago('nequi')">
+                    <img src="img/nequi.png" alt="Nequi">
+                    <span>Nequi</span>
+                </div>
+
+                <div class="metodo-item" onclick="mostrarFormularioPago('paypal')">
+                    <img src="img/paypal.png" alt="PayPal">
+                    <span>PayPal</span>
+                </div>
+
+                <div class="metodo-item" onclick="mostrarFormularioPago('bancolombia')">
+                    <img src="img/bancolombia.png" alt="Bancolombia">
+                    <span>Bancolombia</span>
+                </div>
+
+                <div class="metodo-item" onclick="mostrarFormularioPago('tarjeta')">
+                    <img src="img/tarjeta.png" alt="Tarjeta">
+                    <span>Tarjeta</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+<script src="metodoss.js"></script>
 </body>
 </html>

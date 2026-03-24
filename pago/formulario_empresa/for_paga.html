@@ -1,181 +1,148 @@
 <!DOCTYPE html>
-<!-- ==========================================
-     DOCUMENTO HTML5 - FORMULARIO EMPRESA
-========================================== -->
 <html lang="es">
 <head>
-    <!-- Codificación -->
     <meta charset="UTF-8">
-
-    <!-- Responsive móvil -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <!-- Título de la pestaña -->
-    <title>Facturación O.R.I.O.</title>
-
-    <!-- Archivo CSS -->
+    <title>Facturación Empresas - O.R.I.O.</title>
     <link rel="stylesheet" href="form_paga.css">
 </head>
-
 <body>
 
-<!-- ==========================================
-     CONTENEDOR GENERAL
-========================================== -->
 <div class="container">
-
-    <!-- ==========================================
-         PASO 1 - DATOS DE FACTURACIÓN EMPRESA
-    ========================================== -->
     <div id="seccion-paso1" class="card">
         <h2>1. Introduce tu información de facturación</h2>
-
-        <!-- Enlace a formulario para particular -->
-        <p class="empresa">
-            ¿Estás comprando para un particular?
+        <p class="empresa">¿Estás comprando para un particular?
             <a href="../formulario1/form1.html">Haz clic aquí</a>
         </p>
 
-        <!-- FORMULARIO REGISTRO EMPRESA -->
         <form id="form-registro">
-
-            <!-- Email -->
             <label for="f-email">Email*</label>
             <input type="email" id="f-email" required>
             <small>Enviaremos las instrucciones a este correo electrónico.</small>
 
-            <!-- Empresa -->
             <label for="f-empresa">Nombre de la empresa*</label>
             <input type="text" id="f-empresa" required>
 
-            <!-- País -->
             <label for="f-pais">País*</label>
-            <select id="f-pais">
+            <select id="f-pais" required>
+
                 <option>Colombia</option>
                 <option>México</option>
+                <option>Argentina</option>
+                <option>Chile</option>
+                <option>Perú</option>
+                <option>Ecuador</option>
+                <option>Venezuela</option>
                 <option>España</option>
+                <option>Estados Unidos</option>
+                <option>Canadá</option>
+                <option>Brasil</option>
+                <option>Uruguay</option>
+                <option>Paraguay</option>
+                <option>Bolivia</option>
+                <option>Costa Rica</option>
             </select>
 
-            <!-- Nombre y Apellidos -->
             <div class="row">
+
                 <div>
-                    <label>Nombre*</label>
+                    <label>Nombres*</label>
                     <input type="text" id="f-nombre" required>
                 </div>
+
                 <div>
                     <label>Apellidos*</label>
                     <input type="text" id="f-apellidos" required>
                 </div>
             </div>
 
-            <!-- Dirección -->
-            <label>Dirección*</label>
-            <input type="text" id="f-dir" placeholder="Ejemplo: Balderas 77..." required>
+            <label for="f-tel">Número de teléfono*</label>
+            <input type="text" id="f-tel" required>
 
-            <!-- Código Postal y Ciudad -->
+            <label>Dirección*</label>
+            <input type="text" id="f-dir" placeholder="Ejemplo: Calle 10 #5..." required>
+          
             <div class="row">
-                <div style="flex: 0.4;">
+                <div class="flex-cp">
                     <label>Código postal*</label>
                     <input type="text" id="f-cp" required>
                 </div>
-                <div>
+
+                <div class="flex-ciudad">
                     <label>Ciudad*</label>
                     <input type="text" id="f-ciudad" required>
                 </div>
             </div>
 
-            <!-- Botón continuar -->
-            <button type="submit">Continuar al siguiente paso</button>
+            <div class="checkbox">
+                <input type="checkbox" id="marketing" required>
+                <label for="marketing">
+                    Autorizo a O.R.I.O. informarme acerca de ofertas especiales personalizadas,
+                    análisis, encuestas, recordatorios de realización de pedidos, noticias
+                    relevantes y eventos. Entiendo y acepto que mis datos se almacenarán y se
+                    transmitirán tal como se describe en la
+                    <a href="#">Política de privacidad</a>
+                </label>
+            </div>
+
+            <button type="submit">
+                CONTINUAR AL SIGUIENTE PASO
+            </button>
         </form>
     </div>
 
-
-    <!-- ==========================================
-         PASO 2 - RESUMEN + PAGO
-         Inicialmente oculto
-    ========================================== -->
     <div id="seccion-paso2" style="display: none;">
-
-        <!-- RESUMEN DE DATOS -->
         <div class="card">
-            <div style="display: flex; justify-content: space-between;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
                 <h2>1. Tu información de facturación</h2>
-                <a href="#" id="atras" style="color: #00a88e; font-weight: bold; text-decoration: none;">
-                    Editar ✎
-                </a>
+                <a href="#" id="atras" style="color: #3C507D; font-weight: bold; text-decoration: none;">Editar ✎</a>
             </div>
-
-            <!-- Datos completados dinámicamente con JS -->
-            <div class="resumen-datos" style="margin-top: 15px; font-size: 14px;">
-                <p><strong>Email*</strong> <span id="r-email"></span></p>
-                <p><strong>País*</strong> <span id="r-pais"></span></p>
-                <p><strong>Nombre*</strong> <span id="r-nombre"></span></p>
-                <p><strong>Apellidos*</strong> <span id="r-apellidos"></span></p>
-                <p><strong>Dirección*</strong> <span id="r-dir"></span></p>
-                <p><strong>Código Postal*</strong> <span id="r-cp"></span></p>
-                <p><strong>Ciudad*</strong> <span id="r-ciudad"></span></p>
+            <div class="summary-list">
+                <p><strong>Email:</strong> <span id="r-email"></span></p>
+                <p><strong>Empresa:</strong> <span id="r-empresa"></span></p>
+                <p><strong>País:</strong> <span id="r-pais"></span></p>
+                <p><strong>Nombre y Apellido:</strong> <span id="r-nombre"></span> <span id="r-apellidos"></span></p>
+                <p><strong>Teléfono:</strong> <span id="r-tel"></span></p>
+                <p><strong>Ubicación:</strong> <span id="r-ciudad"></span>, <span id="r-pais"></span></p>
+                <p><strong>Dirección:</strong> <span id="r-dir"></span> (CP: <span id="r-cp"></span>)</p>
             </div>
         </div>
-
-
-        <!-- SECCIÓN DE PAGO -->
-        <div class="card">
-            <h2>2. Agregar información de pago</h2>
-
-            <!-- Tipo de pago -->
-            <div style="border: 2px solid #00a88e; padding: 10px; border-radius: 6px; display: inline-block; margin: 15px 0; font-weight: bold; color: var(--royal);">
-                💳 Tarjetas bancarias
+        <div class="contenedor-pago-final">
+            <div class="columna-izquierda-pago">
+               <div class="card" id="card-preguntas">
+                    <h2>2. Agregar información de pago</h2>
+                    <div id="dinamico-pago">
+                        <label>💳 Número de tarjeta</label>
+                        <input type="text" id="input-tarjeta" placeholder="0000 0000 0000 0000">
+                        <div class="row">
+                            <input type="text" placeholder="MM/AA">
+                            <input type="text" placeholder="CVV">
+                        </div>
+                        <button type="button" class="btn-comprar" onclick="mostrarMensajeExito()">Comprar ahora</button>
+                    </div>
+                </div>
             </div>
 
-            <!-- FORMULARIO PAGO FINAL -->
-            <form id="form-pago-final">
-
-                <label>Número de tarjeta</label>
-                <input type="text" placeholder="0000 0000 0000 0000" required>
-
-                <div class="row">
-                    <div>
-                        <label>Fecha de caducidad</label>
-                        <input type="text" placeholder="MM/AA" maxlength="5" required>
-                    </div>
-                    <div>
-                        <label>CVV</label>
-                        <input type="text" placeholder="000" maxlength="3" required>
-                    </div>
+            <div class="card-metodos-lateral">
+                <h4 style="text-align: center; margin-bottom: 15px;">Métodos</h4>
+                <div class="item-metodo" onclick="cambiarFormulario('tarjeta')">
+                    <img src="img/tarjeta.png" alt="💳">
+                    <span>Tarjeta</span>
                 </div>
 
-                <!-- ACEPTACIÓN DE TÉRMINOS -->
-                <div class="checkbox-group" style="margin-top: 20px;">
-
-                    <div class="checkbox">
-                        <input type="checkbox" id="check-terminos" required>
-                        <label for="check-terminos" style="font-weight: normal;">
-                            Acepto las <a href="#">Condiciones de suscripción</a> y la 
-                            <a href="#">Política de Privacidad</a>.
-                        </label>
-                    </div>
-
-                    <div class="checkbox" style="margin-top: 10px;">
-                        <input type="checkbox" id="check-cuenta" required>
-                        <label for="check-cuenta" style="font-weight: normal;">
-                            Soy consciente de que se creará una cuenta de O.R.I.O. automáticamente.
-                        </label>
-                    </div>
-
+                <div class="item-metodo" onclick="cambiarFormulario('nequi')">
+                    <img src="img/nequi.png" alt="📱">
+                    <span>Nequi</span>
                 </div>
 
-                <!-- Botón comprar -->
-                <button type="submit" style="background: #112250;">Comprar</button>
-
-            </form>
+                <div class="item-metodo" onclick="cambiarFormulario('bancolombia')">
+                    <img src="img/bancolombia.png" alt="🏦">
+                    <span>Bancolombia</span>
+                </div>
+            </div>
         </div>
-
     </div>
-
 </div>
-
-<!-- Archivo JS -->
-<script src="form_paga.js"></script>
-
+<script src="for_paga.js"></script>
 </body>
 </html>

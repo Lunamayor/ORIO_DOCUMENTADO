@@ -163,3 +163,35 @@ body{
         border-radius: 25px;
     }
 }
+
+
+.layout-vertical {
+    display: flex;
+    gap: 20px;
+    max-width: 900px;
+    margin: auto;
+}
+
+.tarjeta-formulario {
+    flex: 2; /* Ocupa más espacio */
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    border: 1px solid var(--gold);
+}
+
+.tarjeta-menu-lateral {
+    flex: 0.8; /* Ocupa poco espacio, es delgadita */
+    background: white;
+    padding: 15px;
+    border-radius: 15px;
+    border: 1px solid #ddd;
+}
+
+.opcion-mini {
+    padding: 10px;
+    margin-bottom: 8px;
+    border: 1px solid #eee;
+    cursor: pointer;
+    border-radius: 5px;
+}

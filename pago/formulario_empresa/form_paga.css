@@ -1,75 +1,58 @@
-/* ==========================================
-   VARIABLES GLOBALES (COLORES DEL PROYECTO)
-========================================== */
 :root {
-    --royal: #112250;      /* Color principal oscuro */
-    --sapphire: #3C507D;   /* Color secundario */
-    --swan: #F5F0E9;       /* Color de fondo general */
-    --gold: #E0C58F;       /* Color de bordes/acento */
+    --royal: #112250;
+    --sapphire: #3C507D;
+    --swan: #F5F0E9;
+    --gold: #E0C58F;
 }
 
 /* ==========================================
-   CONFIGURACIÓN GLOBAL
+   FIX GLOBAL (ANTI DESBORDE)
+   box-sizing evita que padding y border
+   aumenten el tamaño real del elemento
 ========================================== */
-
-/* Hace que padding y border no aumenten el ancho real del elemento */
 *{
     box-sizing: border-box;
 }
 
-/* Elimina márgenes por defecto y evita scroll lateral */
+/* Evita scroll horizontal accidental */
 html, body{
-    margin: 0;
-    padding: 0;
     width: 100%;
     overflow-x: hidden;
 }
-
 /* ==========================================
    ESTILO GENERAL DEL BODY
+   Define tipografía, fondo y color base
 ========================================== */
 body {
-    font-family: 'Segoe UI', Arial, sans-serif; /* Tipografía principal */
-    background-color: var(--swan); /* Fondo general */
-    padding: 10px; /* Espaciado exterior */
-    color: var(--royal); /* Color principal del texto */
-}
-
-/* ==========================================
-   CONTENEDOR PRINCIPAL
-========================================== */
-.container {
-    width: 100%;          /* Ocupa todo el ancho disponible */
-    max-width: 600px;     /* Pero no supera 600px en pantallas grandes */
-    margin: 0 auto;       /* Centrado horizontal */
-}
-
-/* ==========================================
-   TARJETA (CARD DEL FORMULARIO)
-========================================== */
-.card {
-    width: 100%;
-    background: white; /* Fondo blanco */
-    padding: 30px;     /* Espaciado interno */
-    border-radius: 12px; /* Bordes redondeados */
-    margin-bottom: 20px; /* Separación inferior */
-    border: 1.5px solid var(--gold); /* Borde decorativo */
-    box-shadow: 0 4px 12px rgba(0,0,0,0.05); /* Sombra suave */
-}
-
-/* ==========================================
-   TÍTULOS
-========================================== */
-h2 {
-    font-size: 18px;
-    margin-bottom: 10px;
-    font-weight: 700; /* Negrita */
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: var(--swan);
+    margin: 0;
+    padding: 20px;
     color: var(--royal);
 }
 
-/* ==========================================
-   SECCIÓN EMPRESA (ENLACES)
-========================================== */
+.container { 
+    width: 100%; 
+    max-width: 600px; 
+    margin: auto; }
+
+.card {
+    width: 100%;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    border: 1.5px solid var(--gold);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+h2 {
+    font-size: 18px;
+    margin-bottom: 10px;
+    font-weight: 700;
+    color: var(--royal);
+}
+
 .empresa { 
     font-size: 14px; 
     margin-bottom: 20px; 
@@ -81,132 +64,156 @@ h2 {
     font-weight: bold; 
 }
 
-/* ==========================================
-   ETIQUETAS DEL FORMULARIO
-========================================== */
-label {
-    display: block;       /* Cada label en su propia línea */
-    margin-top: 18px;     /* Espaciado superior */
-    font-size: 14px;
-    font-weight: 700;     /* Negrita */
+.empresa a:hover {
+    text-decoration: underline;
 }
 
-/* ==========================================
-   INPUTS Y SELECT
-========================================== */
+label {
+    display: block;
+    margin-top: 18px;
+    font-size: 14px;
+    font-weight: 700; /* Tus etiquetas en negrita */
+}
+
 input, select {
-    width: 100%;          /* Ocupan todo el ancho */
-    padding: 12px;        /* Espaciado interno */
-    margin-top: 6px;      /* Separación del label */
-    border-radius: 6px;   /* Bordes redondeados */
+    width: 100%;
+    padding: 12px;
+    margin-top: 6px;
+    border-radius: 6px;
     border: 1px solid #dcdcdc;
     font-size: 14px;
+    box-sizing: border-box; /* Asegura que el padding no aumente el ancho total */
+    transition: all 0.3s
 }
 
-/* Efecto cuando el usuario escribe */
-input:focus { 
-    border-color: var(--sapphire); 
-    outline: none; 
-    background-color: #f9faff; 
+input:focus, select:focus {
+    border-color: var(--sapphire);
+    outline: none; /* Quita borde azul por defecto */
+    background-color: #f9faff;
 }
 
-/* Texto pequeño de ayuda */
-small { 
-    display: block; 
+small { display: block; 
     margin-top: 5px; 
     font-size: 12px; 
     color: #666; 
 }
 
-/* ==========================================
-   FILAS FLEXIBLES (CAMPOS EN LA MISMA LÍNEA)
-========================================== */
-.row { 
-    display: flex;        /* Activa Flexbox */
-    gap: 15px;            /* Espacio entre columnas */
-    flex-wrap: wrap;      /* Evita que se rompa el ancho */
+.row {
+    display: flex !important;
+    flex-direction: row;
+    gap: 15px;
+    width: 100%;
+    margin-top: 15px;
+    align-items: flex-start; /* Alinea todo arriba para que no se vea chueco */
 }
 
-/* Cada columna dentro de .row */
-.row div { 
-    flex: 1 1 0;          /* Crecen proporcionalmente */
-    min-width: 0;         /* Evita desbordes en flex */
+.row > div {
+    flex: 1; /* Hace que se dividan el ancho 50/50 */
+    display: flex;
+    flex-direction: column;
 }
 
-/* ==========================================
-   CHECKBOX
-========================================== */
-.checkbox { 
-    display: flex; 
-    align-items: flex-start; 
-    gap: 12px; 
-    margin-top: 25px; 
-    font-size: 13px; 
-    line-height: 1.5; 
+.row .flex-cp {
+    flex: 0.4 !important;
 }
 
-.checkbox input { 
-    margin-top: 4px; 
-    width: 18px; 
-    height: 18px; 
-    flex-shrink: 0; /* Evita que se reduzca */
+.row .flex-ciudad {
+    flex: 1 !important;
 }
 
-/* ==========================================
-   LISTA RESUMEN
-========================================== */
-.summary-list p { 
-    font-size: 14px; 
+.checkbox {
+    display: flex;             /* Activa el modo flexible */
+    align-items: center;       /* Alinea el texto y el botón al centro verticalmente */
+    justify-content: space-between; /* Empuja el texto a la izquierda y el botón a la derecha */
+    gap: 20px;                 /* Espacio entre el texto y el botón */
+    margin-top: 25px;
+    width: 100%;
+}
+
+.checkbox label {
+    margin-top: 0;             /* Quita márgenes extra */
+    font-size: 13px;
+    line-height: 1.4;
+    flex: 1;                   /* Hace que el texto use el espacio disponible */
+}
+
+/* Estilo específico para que el botón no se estire */
+.checkbox button {
+    width: auto;               /* ¡CLAVE! Evita que ocupe todo el ancho */
+    min-width: 160px;          /* Le da un tamaño fijo como el de la foto */
+    padding: 10px 15px;        /* Espaciado interno del botón */
+    margin-top: 0;             /* Quita el margen de arriba */
+    font-size: 13px;
+    line-height: 1.2;
+    text-align: center;
+    white-space: normal;       /* Permite que el texto del botón se parta en dos líneas */
+    display: inline-block;
+}
+
+/* Ajuste para el cuadrito del checkbox */
+.checkbox input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin-top: 0;
+    flex-shrink: 0;            /* Evita que el cuadrito se aplaste */
+}
+
+/* Enlaces dentro del checkbox */
+.checkbox a {
+    color: var(--sapphire);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.summary-list p { font-size: 14px; 
     margin: 10px 0; 
     color: var(--sapphire); 
 }
-
-/* Etiquetas del resumen alineadas */
-.summary-list strong { 
-    color: var(--royal); 
+.summary-list strong { color: var(--royal); 
     display: inline-block; 
     width: 100px; 
 }
 
-/* ==========================================
-   BOTÓN PRINCIPAL
-========================================== */
 button {
     width: 100%;
     margin-top: 25px;
     padding: 15px;
     background: var(--royal);
-    color: white;
     border: none;
+    color: white;
+    font-size: 15px;
     border-radius: 6px;
     cursor: pointer;
     font-weight: 600;
     text-transform: uppercase;
-    transition: all 0.2s;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
 }
 
-/* Efecto hover */
-button:hover { 
-    background: var(--sapphire); 
-    transform: translateY(-2px); 
+button:hover {
+    background: var(--sapphire);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(17, 34, 80, 0.2);
 }
+
 
 /* ==========================================
-   RESPONSIVE PARA MÓVIL
+   RESPONSIVE MÓVIL
+   Ajustes para pantallas menores a 768px
 ========================================== */
 @media (max-width: 768px){
 
-    /* Ajuste de padding en móvil */
+    /* Reduce padding general */
     body{
         padding: 12px;
     }
 
-    /* El contenedor ocupa todo el ancho */
+    /* Contenedor ocupa todo el ancho */
     .container{
         max-width: 100%;
     }
 
-    /* Reduce padding interno en móvil */
+    /* Reduce padding interno de la tarjeta */
     .card{
         padding: 20px;
         border-radius: 14px;
@@ -233,16 +240,103 @@ button:hover {
         font-size: 12px;
     }
 
-    /* Ajuste del resumen en móvil */
-    .summary-list strong{
-        width: auto;
-        display: block;
-        margin-bottom: 3px;
-    }
-
     /* Botón más cómodo para tocar */
     button{
         padding: 16px;
         font-size: 14px;
     }
+}
+
+/* Esto alinea las dos columnas */
+.contenedor-pago-final {
+    display: flex;
+    gap: 20px; /* Espacio entre el formulario y los métodos */
+    align-items: flex-start; /* Alinea todo arriba */
+    margin-top: 20px; /* Espacio superior para separar del resumen */
+}
+
+.columna-izquierda-pago {
+    flex: 2; /* Es más ancha */
+}
+
+.columna-derecha-metodos {
+    flex: 0.6; /* Es más delgadita */
+}
+
+/* El contenedor con el borde dorado */
+.card-metodos-lateral {
+    background: white;
+    padding: 15px; /* Reducimos el padding para que sea más compacta */
+    border-radius: 12px;
+    border: 1.5px solid var(--gold);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    
+    /* Asegúrate de que NO tenga height: 100% */
+    display: flex;
+    flex-direction: column;
+}
+
+/* Los botones de los métodos */
+.item-metodo {
+    display: flex;
+    flex-direction: column; 
+    align-items: center;
+    justify-content: center;
+    gap: 5px;       
+    padding: 8px;   /* Reducimos el relleno significativamente */
+    margin-bottom: 8px; 
+    border: 1px solid #eee;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+    background-color: #fdfdfd;
+    
+    /* Asegúrate de que NO tenga flex: 1 */
+}
+
+/* Añade esto al final de tu CSS de empresas para que el resumen se vea limpio */
+.summary-list p {
+    margin-bottom: 8px;
+    padding-bottom: 5px;
+    border-bottom: 1px dashed #eee;
+    color: var(--sapphire);
+}
+
+.summary-list strong {
+    color: var(--royal);
+    min-width: 90px;
+    display: inline-block;
+}
+
+/* Estilo para el botón de COMPRAR AHORA y otros en el Paso 2 */
+.btn-comprar {
+    width: 100%;
+    margin-top: 20px;
+    padding: 15px;
+    background: var(--royal); /* El azul oscuro que usas */
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 700;
+    text-transform: uppercase;
+    transition: background 0.3s;
+}
+
+.btn-comprar:hover {
+    background: var(--sapphire);
+}
+
+.contenedor-pago-final {
+    display: flex;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.columna-izquierda-pago {
+    flex: 2; /* Ocupa más espacio */
+}
+
+.card-metodos-lateral {
+    flex: 1; /* Es más delgadita */
 }

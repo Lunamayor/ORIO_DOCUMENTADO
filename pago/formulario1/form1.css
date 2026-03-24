@@ -131,16 +131,29 @@ small {
    FILAS FLEXIBLES (.row)
    Permite colocar campos en la misma línea
 ========================================== */
+/* Esto asegura que los campos Nombre/Apellido y CP/Ciudad se vean en una sola línea */
 .row {
-    display: flex; /* Activa Flexbox */
-    gap: 15px; /* Espacio entre columnas */
+    display: flex !important;
+    flex-direction: row;
+    gap: 15px;
     width: 100%;
+    margin-top: 15px;
+    align-items: flex-start; /* Alinea todo arriba para que no se vea chueco */
 }
 
-/* Columnas internas */
-.row div {
-    flex: 1; /* Cada columna ocupa espacio proporcional */
-    width: 100%;
+.row > div {
+    flex: 1; /* Hace que se dividan el ancho 50/50 */
+    display: flex;
+    flex-direction: column;
+}
+
+/* Ajuste específico para que el CP sea más flaquito y la Ciudad más ancha */
+.row .flex-cp {
+    flex: 0.4 !important;
+}
+
+.row .flex-ciudad {
+    flex: 1 !important;
 }
 
 /* ==========================================
@@ -256,3 +269,136 @@ button:hover {
         font-size: 14px;
     }
 }
+
+
+.layout-pago-final {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.columna-formulario-pago {
+    flex: 2; /* Más ancho para el formulario */
+}
+
+.columna-metodos-mini {
+    flex: 0.8; /* Más flaquito para los logos */
+}
+
+.card-mini {
+    background: #f9f9f9;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+}
+
+.metodo-opcion {
+    padding: 10px;
+    background: white;
+    margin-bottom: 8px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.metodo-opcion:hover {
+    border-color: #00a88e;
+    background: #f0fffb;
+}
+
+/* Esto alinea las dos columnas */
+.contenedor-pago-final {
+    display: flex;
+    gap: 20px; /* Espacio entre el formulario y los métodos */
+    align-items: flex-start; /* Alinea todo arriba */
+    margin-top: 20px; /* Espacio superior para separar del resumen */
+}
+
+.columna-izquierda-pago {
+    flex: 2; /* Es más ancha */
+}
+
+.columna-derecha-metodos {
+    flex: 0.6; /* Es más delgadita */
+}
+
+/* El contenedor con el borde dorado */
+.card-metodos-lateral {
+    background: white;
+    padding: 15px; /* Reducimos el padding para que sea más compacta */
+    border-radius: 12px;
+    border: 1.5px solid var(--gold);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    
+    /* Asegúrate de que NO tenga height: 100% */
+    display: flex;
+    flex-direction: column;
+}
+
+/* Los botones de los métodos */
+.item-metodo {
+    display: flex;
+    flex-direction: column; 
+    align-items: center;
+    justify-content: center;
+    gap: 5px;       
+    padding: 8px;   /* Reducimos el relleno significativamente */
+    margin-bottom: 8px; 
+    border: 1px solid #eee;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+    background-color: #fdfdfd;
+    
+    /* Asegúrate de que NO tenga flex: 1 */
+}
+
+.item-metodo:hover {
+    border-color: var(--mint);
+    background-color: #f0fffb;
+    transform: translateY(-2px); /* Un pequeño salto al pasar el mouse */
+}
+
+/* Hacemos los iconos más pequeños */
+.item-metodo img {
+    width: 25px; /* Antes estaba en 35px */
+    height: auto;
+}
+
+.item-metodo span {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--royal);
+}
+
+/* Para que el formulario se ensanche cuando aparezcan las dos columnas */
+#seccion-paso2.container, 
+#seccion-paso2 {
+    max-width: 900px !important; 
+    width: 100%;
+}
+
+/* Estilo para los textos dentro del resumen del paso 2 */
+.summary-list p {
+    margin: 5px 0;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 5px;
+}
+
+
+.summary-list p {
+    margin-bottom: 8px;
+    padding-bottom: 5px;
+    border-bottom: 1px dashed #eee; /* Una linea bonita para separar */
+    color: #555;
+}
+
+.summary-list strong {
+    color: var(--royal);
+    min-width: 80px;
+    display: inline-block;
+}
+
+
